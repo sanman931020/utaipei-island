@@ -48,6 +48,8 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
   const toggleBirdEye = useIslandStore((s) => s.toggleBirdEye);
   const timeOfDay = useIslandStore((s) => s.timeOfDay);
   const setTimeOfDay = useIslandStore((s) => s.setTimeOfDay);
+  const autoTimeOfDay = useIslandStore(s => s.autoTimeOfDay);
+  const toggleAutoTimeOfDay = useIslandStore(s => s.toggleAutoTimeOfDay);
 
   const todButtons: { id: TimeOfDay; label: string; Icon: typeof Sun }[] = [
     { id: 'morning', label: '清晨', Icon: Sunrise },
@@ -180,7 +182,7 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
               title="24小時校安與心理支持（無限制即時存取）"
             >
               <ShieldAlert className="h-3.5 w-3.5" />
-              <span>校安求助</span>
+              <span>校園求助</span>
             </button>
           </div>
         </div>
@@ -199,6 +201,8 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
                 type="button"
                 onClick={() => setTimeOfDay(id)}
                 title={label}
+                aria-label={label}
+                aria-pressed={timeOfDay === id}
                 className={`rounded-full p-1.5 transition-all ${
                   timeOfDay === id
                     ? 'bg-[#172836] text-[#faf8f4] shadow-sm'
@@ -208,6 +212,12 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
                 <Icon className="h-3.5 w-3.5" />
               </button>
             ))}
+            <button type="button" onClick={toggleAutoTimeOfDay} aria-label="自動時光" aria-pressed={autoTimeOfDay}
+              title="每 45 秒自動輪替清晨、日間、黃昏與夜景"
+              className={`ml-1 flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold transition-colors ${autoTimeOfDay ? 'bg-[#003B8E] text-white' : 'text-[#526576] hover:bg-[#003B8E]/10'}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${autoTimeOfDay ? 'bg-[#fde68a]' : 'bg-[#94a3b8]'}`} />
+              自動時光
+            </button>
           </div>
 
           <div

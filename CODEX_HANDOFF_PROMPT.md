@@ -2,6 +2,8 @@
 
 ## 最新接手狀態（2026-12-05）
 
+已發布 GitHub Pages：https://sanman931020.github.io/utaipei-island/ 。新增預設開啟的「自動時光」（45 秒輪替、10 秒光影與水色漸變），手動切換重置停留，暫停／背景分頁停止輪替；UI 求助入口已改為「校園求助」。參見 DEVELOPMENT_LOG.md 的 Phase 07–08。
+
 本文件原列出的建築、微場景、Selective Bloom、水面 Shader、地形貼地森林與相機硬邊界已實作；官方資料 JSON 與純盾形校徽維持原檔。新增 MaquetteDetails、TerraceConnections、DioramaWater、MaquettePostprocessing、cameraBounds、BatchStatic、StaticMaquetteShadows、SceneInspection 模組；請先閱讀 DEVELOPMENT_LOG.md 的 Phase 06。
 
 四項驗收指令均通過：內容驗證、正式建置、6 項 Vitest、2 項 Playwright。截圖位於專案 test-results/visual/；可用 ?scene-inspect 開啟無儲存／無傳輸的本機 QA 資料屬性。

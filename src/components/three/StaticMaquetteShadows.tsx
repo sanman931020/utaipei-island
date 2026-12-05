@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useThree } from '@react-three/fiber';
+import { useEffect, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useIslandStore } from '@/store/useIslandStore';
 
@@ -8,6 +8,15 @@ export function StaticMaquetteShadows() {
   const { gl, scene } = useThree();
   const time = useIslandStore(s => s.timeOfDay);
   const closeup = useIslandStore(s => Boolean(s.selectedLandmarkId));
+  const lastSun = useRef({ time: 0, position: new THREE.Vector3() });
+  useFrame(({ clock }) => {
+    if (clock.elapsedTime - lastSun.current.time < .5) return;
+    lastSun.current.time = clock.elapsedTime;
+    const sun = scene.getObjectByName('maquette-sun');
+    if (!(sun instanceof THREE.DirectionalLight) || sun.position.distanceToSquared(lastSun.current.position) < .05) return;
+    lastSun.current.position.copy(sun.position);
+    gl.shadowMap.needsUpdate = true; sun.shadow.needsUpdate = true;
+  });
   useEffect(() => {
     const sun = scene.getObjectByName('maquette-sun');
     if (!(sun instanceof THREE.DirectionalLight)) return;

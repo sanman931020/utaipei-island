@@ -32,6 +32,7 @@ export function SceneInspection() {
       bayNorm: Math.hypot(camera.position.x, camera.position.z) / radius,
       tweening: gsap.isTweening(camera.position) || Boolean(target && gsap.isTweening(target)),
       trees, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
+      background: scene.background instanceof THREE.Color ? scene.background.getHexString() : null,
     });
   }, 2);
   return null;

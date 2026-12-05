@@ -1,8 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { LandmarkConfig } from '@/types/campus';
 import { useIslandStore } from '@/store/useIslandStore';
+import { LIGHTING_TRANSITION_SECONDS, transitionProgress } from '@/services/dayCycle';
 
 export function DioramaWater({ color, level, landmarks }: { color: string; level: number; landmarks: LandmarkConfig[] }) {
   const paused = useIslandStore(s => s.isPaused);
@@ -34,9 +35,20 @@ export function DioramaWater({ color, level, landmarks }: { color: string; level
       }`,
   // Tile layout is immutable; lighting color is updated without recompiling the shader.
   }), [landmarks]);
-  useEffect(() => { material.uniforms.uColor.value.set(color); }, [material, color]);
+  const targetColor = useMemo(() => new THREE.Color(color), [color]);
+  const fade = useRef({ elapsed: LIGHTING_TRANSITION_SECONDS, from: new THREE.Color(color) });
+  useEffect(() => {
+    fade.current = { elapsed: 0, from: material.uniforms.uColor.value.clone() };
+  }, [material, targetColor]);
   useEffect(() => () => material.dispose(), [material]);
-  useFrame((_, dt) => { if (!paused) material.uniforms.uTime.value += Math.min(dt, .05); });
+  useFrame((_, dt) => {
+    if (paused) return;
+    material.uniforms.uTime.value += Math.min(dt, .05);
+    if (fade.current.elapsed < LIGHTING_TRANSITION_SECONDS) {
+      fade.current.elapsed += Math.min(dt, .25);
+      material.uniforms.uColor.value.lerpColors(fade.current.from, targetColor, transitionProgress(fade.current.elapsed));
+    }
+  });
   return <mesh position={[0, level, 0]} rotation={[-Math.PI / 2, 0, 0]} material={material}>
     <planeGeometry args={[340, 340]} />
   </mesh>;

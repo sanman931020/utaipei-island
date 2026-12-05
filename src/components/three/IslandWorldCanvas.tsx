@@ -5,9 +5,12 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import type { KnowledgeBase, SpatialLayout } from '@/types/campus';
-import { useIslandStore, type TimeOfDay } from '@/store/useIslandStore';
+import { useIslandStore } from '@/store/useIslandStore';
 import { TaipeiBasinBackdrop } from './TaipeiBasinBackdrop';
 import { constrainBayCamera } from './cameraBounds';
+import { LIGHTING_PRESETS } from './lightingPresets';
+import { DioramaAtmosphere } from './DioramaAtmosphere';
+import { AutoDayCycle } from './AutoDayCycle';
 import { DioramaWater } from './DioramaWater';
 import { MaquettePostprocessing } from './MaquettePostprocessing';
 import { TerraceConnections } from './TerraceConnections';
@@ -18,107 +21,6 @@ import { OVERVIEW_CAMERA } from '@/store/useIslandStore';
 import { ArchipelagoConnections } from './HexArchipelagoWorld';
 import { HexDioramaTile } from './HexDioramaTile';
 import { CampusCitizens } from './CampusCitizens';
-
-// Soft architectural-maquette / HEART Island daylight, golden-hour & warm-lit twilight presets
-const LIGHTING_PRESETS: Record<
-  TimeOfDay,
-  {
-    bg: string;
-    fog: string;
-    water: string;
-    ambient: number;
-    ambientColor: string;
-    sunPos: [number, number, number];
-    sunIntensity: number;
-    sunColor: string;
-    hemiSky: string;
-    hemiGround: string;
-    lampIntensity: number;
-  }
-> = {
-  morning: {
-    bg: '#e2f0f3',
-    fog: '#e2f0f3',
-    water: '#72c4ce',
-    ambient: 0.85,
-    ambientColor: '#fff6ea',
-    sunPos: [-32, 38, 28],
-    sunIntensity: 1.2,
-    sunColor: '#ffecd1',
-    hemiSky: '#f0f9ff',
-    hemiGround: '#b2c4a2',
-    lampIntensity: 0.45,
-  },
-  day: {
-    bg: '#daeef2',
-    fog: '#daeef2',
-    water: '#68b7c4',
-    ambient: 0.88,
-    ambientColor: '#fffdf8',
-    sunPos: [30, 50, 32],
-    sunIntensity: 1.32,
-    sunColor: '#fffbf2',
-    hemiSky: '#f4fbff',
-    hemiGround: '#b5c7a4',
-    lampIntensity: 0.35,
-  },
-  sunset: {
-    bg: '#f0ccb3',
-    fog: '#ecc5ab',
-    water: '#538fa1',
-    ambient: 0.62,
-    ambientColor: '#ffd6b5',
-    sunPos: [-44, 18, 22],
-    sunIntensity: 1.38,
-    sunColor: '#ffa16b',
-    hemiSky: '#ffd2b3',
-    hemiGround: '#72757e',
-    lampIntensity: 2.4,
-  },
-  night: {
-    bg: '#18293d',
-    fog: '#18293d',
-    water: '#1a435c',
-    ambient: 0.42,
-    ambientColor: '#8fb0d4',
-    sunPos: [20, 38, -24],
-    sunIntensity: 0.58,
-    sunColor: '#b5d3f2',
-    hemiSky: '#365678',
-    hemiGround: '#1a2836',
-    lampIntensity: 4.2,
-  },
-};
-
-/** Warm campus illumination pools & glowing decorative lantern strings across the unified island */
-function CampusLightingRig({ lampIntensity }: { lampIntensity: number }) {
-  if (lampIntensity < 1) return null;
-  const lightPositions: [number, number, number, string][] = [
-    [-4.95, 3.6, 4.35, '#ffca7a'], // Bo-Ai Academic Core
-    [-14.85, 3.8, 4.35, '#ffd480'], // Safety Harbor Beacon
-    [-9.9, 3.2, -4.2, '#ffe0a3'], // Library Courtyard
-    [0.0, 4.2, -4.2, '#ffd68a'], // General Ed Urban Hill
-    [-9.9, 3.0, 12.9, '#ffba66'], // Counseling Starlight Cinema
-    [9.9, 3.8, -4.2, '#ff9ecb'], // Clubs & UTSA Festival Stage
-    [14.85, 3.8, 4.35, '#99e6ff'], // Tian-Mu Track & Shin-Hsin Bay
-    [19.8, 4.8, -4.2, '#80d4ff'], // IT Cloud Tower & Hilltop Golf
-  ];
-
-  return (
-    <group>
-      {lightPositions.filter((_, i) => i % 2 === 0).map(([x, y, z, color], idx) => (
-        <pointLight
-          key={idx}
-          position={[x, y, z]}
-          color={color}
-          intensity={lampIntensity * 6.5}
-          distance={16}
-          decay={2}
-        />
-      ))}
-    </group>
-  );
-}
 
 function SkyDecor() {
   const isPaused = useIslandStore((s) => s.isPaused);
@@ -306,6 +208,7 @@ export function IslandWorldCanvas({
 
   return (
     <div className="relative z-0 isolate h-full w-full">
+      <AutoDayCycle />
       <Canvas
         shadows
         dpr={[1, 1.5]}
@@ -317,32 +220,7 @@ export function IslandWorldCanvas({
           toneMappingExposure: timeOfDay === 'night' ? 1.12 : 1.04,
         }}
       >
-        <color attach="background" args={[preset.bg]} />
-        <fog attach="fog" args={[preset.fog, 115, 270]} />
-
-        <ambientLight intensity={preset.ambient} color={preset.ambientColor} />
-        <hemisphereLight args={[preset.hemiSky, preset.hemiGround, 0.65]} />
-        <directionalLight
-          name="maquette-sun"
-          position={preset.sunPos}
-          intensity={preset.sunIntensity}
-          color={preset.sunColor}
-          castShadow
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
-          shadow-camera-near={5}
-          shadow-camera-far={175}
-          shadow-camera-left={-65}
-          shadow-camera-right={65}
-          shadow-camera-top={55}
-          shadow-camera-bottom={-55}
-          shadow-bias={-0.0002}
-          shadow-normalBias={0.035}
-          shadow-radius={3}
-        />
-
-        {/* Warm Campus PointLight Illumination Pools */}
-        <CampusLightingRig lampIntensity={preset.lampIntensity} />
+        <DioramaAtmosphere preset={preset} />
 
         <DioramaWater color={preset.water} level={spatial.world.waterLevel} landmarks={spatial.landmarks} />
         <TerraceConnections landmarks={spatial.landmarks} />

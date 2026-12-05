@@ -74,6 +74,8 @@ interface IslandState {
   isPaused: boolean;
   isBirdEye: boolean;
   timeOfDay: TimeOfDay;
+  autoTimeOfDay: boolean;
+  timeRevision: number;
   archetypeId: string | null;
   activityLog: ActivityLogEntry[];
   researchConsent: boolean;
@@ -96,6 +98,7 @@ interface IslandState {
   togglePaused: () => void;
   toggleBirdEye: () => void;
   setTimeOfDay: (tod: TimeOfDay) => void;
+  toggleAutoTimeOfDay: () => void;
   setArchetype: (id: string | null) => void;
   addLog: (text: string) => void;
   flyTo: (position: [number, number, number], target: [number, number, number]) => void;
@@ -144,6 +147,8 @@ export const useIslandStore = create<IslandState>((set, get) => ({
   isPaused: false,
   isBirdEye: false,
   timeOfDay: 'day',
+  autoTimeOfDay: true,
+  timeRevision: 0,
   archetypeId: initial.archetypeId,
   activityLog: [
     { id: 'init-1', text: '歡迎登陸 UTAIPEI ISLAND｜北市大新生島（10 大整合主題區、42 項細項）', time: formatNow() },
@@ -232,10 +237,11 @@ export const useIslandStore = create<IslandState>((set, get) => ({
     });
   },
   setTimeOfDay: (tod) => {
-    set({ timeOfDay: tod });
+    set(s => ({ timeOfDay: tod, timeRevision: s.timeRevision + 1 }));
     const names: Record<TimeOfDay, string> = { morning: '清晨', day: '日間', sunset: '黃昏', night: '夜景' };
     get().addLog(`調整島嶼光影時段為「${names[tod]}」`);
   },
+  toggleAutoTimeOfDay: () => set(s => ({ autoTimeOfDay: !s.autoTimeOfDay })),
 
   setArchetype: (id) => {
     set({ archetypeId: id });

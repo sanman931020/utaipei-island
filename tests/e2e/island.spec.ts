@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 const artifactDir = 'test-results/visual';
 
 test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
+  test.setTimeout(90000);
   const pageErrors: string[] = [];
   page.on('pageerror', (err) => (pageErrors.push(err.message), console.log('PAGE ERROR', err.message)));
   page.on('console', msg => { if (msg.type() === 'error') { pageErrors.push(msg.text()); console.log('CONSOLE ERROR', msg.text()); } });
@@ -11,6 +12,7 @@ test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
 
   // 1. Direct panoramic view + Right-hand Freshman Index sidebar visible
   await expect(page.getByText('THE FRESHMAN INDEX')).toBeVisible();
+  await page.getByRole('button', { name: '自動時光', exact: true }).click();
   await expect(page.locator('canvas')).toHaveAttribute('data-scene-inspection', /trees/);
   await page.waitForTimeout(1600);
   await page.screenshot({ path: `${artifactDir}/30_heart_parity_overview.png` });
@@ -49,20 +51,26 @@ test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
   await page.locator('button').filter({ hasText: '搶到最酷的通識課' }).click();
   await page.getByRole('button', { name: '關閉角色測驗' }).click();
 
-  // 6. Test Unrestricted Safety (`校安求助`)
-  await page.getByRole('button', { name: /校安求助/ }).click();
+  // 6. Test Unrestricted Safety (`校園求助`)
+  await page.getByRole('button', { name: /校園求助/ }).click();
   await expect(page.getByText('02-2371-4063', { exact: true })).toBeVisible();
   await expect(page.getByText('1953', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: '關閉校安視窗' }).click();
 
   // 7. Test Bird's Eye view (`鳥瞰`) & Sunset (`黃昏`)
   await page.getByRole('button', { name: '鳥瞰' }).click();
-  await page.getByTitle('黃昏').click();
-  await page.waitForTimeout(900);
+  const canvas = page.locator('canvas');
+  const beforeDusk = JSON.parse((await canvas.getAttribute('data-scene-inspection'))!).background;
+  await page.getByTitle('黃昏', { exact: true }).click();
+  await page.waitForTimeout(1800);
+  const midway = JSON.parse((await canvas.getAttribute('data-scene-inspection'))!).background;
+  expect(midway).not.toBe(beforeDusk);
+  expect(midway).not.toBe('f0ccb3');
+  await page.waitForTimeout(10200);
   await page.screenshot({ path: `${artifactDir}/34_birdeye_sunset.png` });
 
-  await page.getByTitle('夜景').click();
-  await page.waitForTimeout(900);
+  await page.getByTitle('夜景', { exact: true }).click();
+  await page.waitForTimeout(12000);
   await page.screenshot({ path: `${artifactDir}/35_night.png` });
   await page.getByRole('button', { name: '2D', exact: true }).click();
   await expect(page.locator('canvas')).toHaveCount(0);
@@ -74,7 +82,7 @@ test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
 
 
 test('all miniature zones, time presets and 360 camera boundaries', async ({ page }) => {
-  test.setTimeout(120000);
+  test.setTimeout(180000);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -83,6 +91,7 @@ test('all miniature zones, time presets and 360 camera boundaries', async ({ pag
   await expect(canvas).toHaveAttribute('data-scene-inspection', /trees/);
   const sample = async () => JSON.parse((await canvas.getAttribute('data-scene-inspection'))!);
   expect((await sample()).trees).toBeGreaterThanOrEqual(480);
+  await page.getByRole('button', { name: '自動時光', exact: true }).click();
   await page.getByRole('button', { name: '名牌', exact: true }).click();
   const zones = ['圖書殿堂 × 數位深耕', '微光學輔 × 中正藝文', '社團博覽 × 學生會祭典', '天母運動 × 詩欣健康灣', '計網雲端與科資安全島', '百年師培與職涯紅磚園'];
   for (let i = 0; i < zones.length; i++) {
@@ -94,7 +103,7 @@ test('all miniature zones, time presets and 360 camera boundaries', async ({ pag
   }
   for (const title of ['清晨', '日間', '黃昏', '夜景', '日間']) {
     await page.getByTitle(title, { exact: true }).click();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(12000);
     await page.screenshot({ path: `${artifactDir}/time-${title}.png` });
   }
   // Starting a manual gesture during a flight must cancel both GSAP tweens.
@@ -143,5 +152,41 @@ test('all miniature zones, time presets and 360 camera boundaries', async ({ pag
     const ext = gl?.getExtension('WEBGL_debug_renderer_info');
     return gl && ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unavailable';
   }));
+  expect(errors).toEqual([]);
+});
+
+
+test('automatic four-period cycle, manual dwell and pause controls', async ({ page }) => {
+  test.setTimeout(90000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.clock.install();
+  await page.goto('./', { waitUntil: 'networkidle' });
+  const automatic = page.getByRole('button', { name: '自動時光', exact: true });
+  await expect(automatic).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTitle('日間', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  for (const title of ['黃昏', '夜景', '清晨', '日間']) {
+    await page.clock.fastForward(45001);
+    await expect(page.getByTitle(title, { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.clock.fastForward(20000);
+  await page.getByTitle('日間', { exact: true }).click();
+  await page.clock.fastForward(30000);
+  await expect(page.getByTitle('日間', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.clock.fastForward(15001);
+  await expect(page.getByTitle('黃昏', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await automatic.click();
+  await expect(automatic).toHaveAttribute('aria-pressed', 'false');
+  await page.clock.fastForward(180000);
+  await expect(page.getByTitle('黃昏', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await automatic.click();
+  await page.getByRole('button', { name: '暫停', exact: true }).click();
+  await page.clock.fastForward(90000);
+  await expect(page.getByTitle('黃昏', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: '繼續', exact: true }).click();
+  await page.clock.fastForward(45001);
+  await expect(page.getByTitle('夜景', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '校園求助', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
