@@ -2,7 +2,7 @@
 
 ## 最新接手狀態（2026-12-05）
 
-已發布 GitHub Pages：https://sanman931020.github.io/utaipei-island/ 。新增預設開啟的「自動時光」（25 秒輪替、10 秒光影與水色漸變），手動切換重置停留，暫停／背景分頁停止輪替；UI 求助入口已改為「校園求助」。參見 DEVELOPMENT_LOG.md 的 Phase 07–09。
+已發布 GitHub Pages：https://sanman931020.github.io/utaipei-island/ 。新增預設開啟的「自動時光」（25 秒輪替、10 秒光影與水色漸變），手動切換重置停留，背景分頁停止輪替；UI 求助入口已改為「校園求助」。參見 DEVELOPMENT_LOG.md 的 Phase 07–10。已加入使用者提供的柔和校歌 MP3 背景音樂（首次互動啟動、20% 音量循環、單一開關）；依使用者截圖移除六個場景控制按鈕列，請勿重新加回。
 
 本文件原列出的建築、微場景、Selective Bloom、水面 Shader、地形貼地森林與相機硬邊界已實作；官方資料 JSON 與純盾形校徽維持原檔。新增 MaquetteDetails、TerraceConnections、DioramaWater、MaquettePostprocessing、cameraBounds、BatchStatic、StaticMaquetteShadows、SceneInspection 模組；請先閱讀 DEVELOPMENT_LOG.md 的 Phase 06。
 
@@ -39,7 +39,7 @@
    - `src/components/three/CampusCitizens.tsx`：34 位高矮胖瘦、男女衣著與 7 種髮型配件不一的動態走路小人，搭配「搬運」模式頭頂道具與浮動狀態標籤。
 
 3. **已完成 UI/UX（對齊 HEART Island `https://puma.taipei/heart-island`）**
-   - `src/components/ui/TopHud.tsx`：北市大純盾形校徽＋校徽藍 `UTAIPEI ISLAND.`、4 時段光影、6 大控制開關（名牌／搬運／協作線／暫停／鳥瞰／日誌）、全景／角色／清單／?／AI 導覽／護照／2D／無限制校安求助。
+   - `src/components/ui/TopHud.tsx`：北市大純盾形校徽＋校徽藍 `UTAIPEI ISLAND.`、4 時段光影、自動時光及背景音樂開關（原六個場景控制按鈕已移除）、全景／角色／清單／?／AI 導覽／護照／2D／無限制校安求助。
    - `src/components/ui/FreshmanIndexSidebar.tsx`：常駐右側資訊側邊欄（`THE FRESHMAN INDEX`），支援導覽主題與協作關係分頁、即時搜尋、角色測驗入口，點選任一區可直接於右側欄無縫切換為詳情與細項按鈕。
 
 ---

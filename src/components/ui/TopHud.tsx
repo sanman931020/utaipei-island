@@ -2,8 +2,6 @@ import {
   Award,
   Bot,
   Compass,
-  Eye,
-  GitBranch,
   Globe,
   HelpCircle,
   List,
@@ -11,18 +9,14 @@ import {
   Maximize2,
   Minimize2,
   Moon,
-  Package,
-  Pause,
-  Play,
-  ScrollText,
   ShieldAlert,
   Smile,
   Sun,
   Sunrise,
   Sunset,
-  Tag,
 } from 'lucide-react';
 import { useIslandStore, type TimeOfDay } from '@/store/useIslandStore';
+import { BackgroundMusic } from './BackgroundMusic';
 
 export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
   const activeCampus = useIslandStore((s) => s.activeCampus);
@@ -36,16 +30,7 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
   const toggleIndexSidebar = useIslandStore((s) => s.toggleIndexSidebar);
   const stageMode = useIslandStore((s) => s.stageMode);
   const toggleStageMode = useIslandStore((s) => s.toggleStageMode);
-  const showLabels = useIslandStore((s) => s.showLabels);
-  const toggleLabels = useIslandStore((s) => s.toggleLabels);
-  const showCarry = useIslandStore((s) => s.showCarry);
-  const toggleCarry = useIslandStore((s) => s.toggleCarry);
-  const showCollabLines = useIslandStore((s) => s.showCollabLines);
-  const toggleCollabLines = useIslandStore((s) => s.toggleCollabLines);
-  const isPaused = useIslandStore((s) => s.isPaused);
-  const togglePaused = useIslandStore((s) => s.togglePaused);
   const isBirdEye = useIslandStore((s) => s.isBirdEye);
-  const toggleBirdEye = useIslandStore((s) => s.toggleBirdEye);
   const timeOfDay = useIslandStore((s) => s.timeOfDay);
   const setTimeOfDay = useIslandStore((s) => s.setTimeOfDay);
   const autoTimeOfDay = useIslandStore(s => s.autoTimeOfDay);
@@ -132,6 +117,7 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
           </div>
 
           <div className="flex items-center gap-1 rounded-full border border-[#173F59]/10 bg-[#faf8f4]/94 p-1 shadow-md backdrop-blur-md">
+            <BackgroundMusic />
             <button
               type="button"
               onClick={() => setActivePanel('ai-guide')}
@@ -188,7 +174,7 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
         </div>
       </div>
 
-      {/* Row 2: HEART Signature Time-of-Day Pill + 6 Scene Control Pill (名牌/搬運/協作線/暫停/鳥瞰/日誌) */}
+      {/* Row 2: Time-of-day controls and automatic cycle */}
       {viewMode === '3d' && !stageMode && (
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <div
@@ -217,72 +203,6 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
               className={`ml-1 flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold transition-colors ${autoTimeOfDay ? 'bg-[#003B8E] text-white' : 'text-[#526576] hover:bg-[#003B8E]/10'}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${autoTimeOfDay ? 'bg-[#fde68a]' : 'bg-[#94a3b8]'}`} />
               自動時光
-            </button>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-1 rounded-full border border-[#173F59]/10 bg-[#faf8f4]/94 p-1 shadow-md backdrop-blur-md"
-            aria-label="島嶼互動控制"
-          >
-            <button
-              type="button"
-              onClick={toggleLabels}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                showLabels ? 'bg-[#172836] text-white' : 'text-[#526576] hover:bg-[#173F59]/10'
-              }`}
-            >
-              <Tag className="h-3 w-3" />
-              <span>名牌</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleCarry}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                showCarry ? 'bg-[#172836] text-white' : 'text-[#526576] hover:bg-[#173F59]/10'
-              }`}
-            >
-              <Package className="h-3 w-3" />
-              <span>搬運</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleCollabLines}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                showCollabLines ? 'bg-[#172836] text-white' : 'text-[#526576] hover:bg-[#173F59]/10'
-              }`}
-            >
-              <GitBranch className="h-3 w-3" />
-              <span>協作線</span>
-            </button>
-            <button
-              type="button"
-              onClick={togglePaused}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                isPaused ? 'bg-[#003B8E] text-white' : 'text-[#526576] hover:bg-[#003B8E]/10'
-              }`}
-            >
-              {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-              <span>{isPaused ? '繼續' : '暫停'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleBirdEye}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                isBirdEye ? 'bg-[#172836] text-white' : 'text-[#526576] hover:bg-[#173F59]/10'
-              }`}
-            >
-              <Eye className="h-3 w-3" />
-              <span>鳥瞰</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePanel('log')}
-              className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                activePanel === 'log' ? 'bg-[#172836] text-white' : 'text-[#526576] hover:bg-[#173F59]/10'
-              }`}
-            >
-              <ScrollText className="h-3 w-3" />
-              <span>日誌</span>
             </button>
           </div>
         </div>

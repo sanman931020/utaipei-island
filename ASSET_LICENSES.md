@@ -20,4 +20,4 @@
 | 資源名稱 | 來源 | 授權 | 備註 |
 |---|---|---|---|
 | Noto Sans TC & Inter | Google Fonts | SIL Open Font License 1.1 | 透過官方 Google Fonts CDN 載入 |
-| 背景音樂與環境音效 | 本專案 Web Audio API 原創程序化合成器（海浪、校園氛圍、輕快旋律、UI 音效） | MIT / 本專案原創 | 校歌正式音檔尚未取得公開重製/播放授權，已預留 `AudioSystem` 替換接口；校園音樂廳提供官方校歌歌詞與教唱簡報連結 |
+| 臺北市立大學校歌＿柔和校正版.mp3 | 使用者於 2026-12-06 提供的本機音檔 | 使用者指定加入網站；未另附授權條款，不宣告為本專案 MIT 原創 | 原樣複製至 `public/audio/utaipei-school-song-soft.mp3`，20% 音量循環播放 |
