@@ -167,14 +167,14 @@ test('automatic four-period cycle, manual dwell and pause controls', async ({ pa
   await expect(automatic).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTitle('日間', { exact: true })).toHaveAttribute('aria-pressed', 'true');
   for (const title of ['黃昏', '夜景', '清晨', '日間']) {
-    await page.clock.fastForward(45001);
+    await page.clock.fastForward(25001);
     await expect(page.getByTitle(title, { exact: true })).toHaveAttribute('aria-pressed', 'true');
   }
   await page.clock.fastForward(20000);
   await page.getByTitle('日間', { exact: true }).click();
-  await page.clock.fastForward(30000);
+  await page.clock.fastForward(15000);
   await expect(page.getByTitle('日間', { exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.clock.fastForward(15001);
+  await page.clock.fastForward(10001);
   await expect(page.getByTitle('黃昏', { exact: true })).toHaveAttribute('aria-pressed', 'true');
   await automatic.click();
   await expect(automatic).toHaveAttribute('aria-pressed', 'false');
@@ -185,7 +185,7 @@ test('automatic four-period cycle, manual dwell and pause controls', async ({ pa
   await page.clock.fastForward(90000);
   await expect(page.getByTitle('黃昏', { exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: '繼續', exact: true }).click();
-  await page.clock.fastForward(45001);
+  await page.clock.fastForward(25001);
   await expect(page.getByTitle('夜景', { exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: '校園求助', exact: true })).toBeVisible();
   expect(errors).toEqual([]);

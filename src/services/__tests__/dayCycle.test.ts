@@ -9,6 +9,8 @@ describe('automatic campus day cycle', () => {
     expect(nextTimeOfDay('sunset')).toBe('night');
     expect(nextTimeOfDay('night')).toBe('morning');
     expect(DAY_CYCLE_INTERVAL_MS).toBeGreaterThan(LIGHTING_TRANSITION_SECONDS * 1000);
+    expect(DAY_CYCLE_INTERVAL_MS).toBeGreaterThanOrEqual(20_000);
+    expect(DAY_CYCLE_INTERVAL_MS).toBeLessThanOrEqual(25_000);
   });
   it('uses bounded easing with a gradual midpoint', () => {
     expect(transitionProgress(-1)).toBe(0);

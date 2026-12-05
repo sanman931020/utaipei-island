@@ -1,6 +1,6 @@
 import type { TimeOfDay } from '@/store/useIslandStore';
 
-export const DAY_CYCLE_INTERVAL_MS = 45_000;
+export const DAY_CYCLE_INTERVAL_MS = 25_000;
 export const LIGHTING_TRANSITION_SECONDS = 10;
 export const TIME_SEQUENCE: readonly TimeOfDay[] = ['morning', 'day', 'sunset', 'night'];
 

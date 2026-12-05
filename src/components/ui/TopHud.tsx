@@ -213,7 +213,7 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
               </button>
             ))}
             <button type="button" onClick={toggleAutoTimeOfDay} aria-label="自動時光" aria-pressed={autoTimeOfDay}
-              title="每 45 秒自動輪替清晨、日間、黃昏與夜景"
+              title="每 25 秒自動輪替清晨、日間、黃昏與夜景"
               className={`ml-1 flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold transition-colors ${autoTimeOfDay ? 'bg-[#003B8E] text-white' : 'text-[#526576] hover:bg-[#003B8E]/10'}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${autoTimeOfDay ? 'bg-[#fde68a]' : 'bg-[#94a3b8]'}`} />
               自動時光
