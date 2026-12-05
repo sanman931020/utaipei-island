@@ -1,0 +1,420 @@
+{
+  "version": "4.0.0",
+  "academicYear": "115學年度 (2026-2027)",
+  "institution": {
+    "nameZh": "臺北市立大學",
+    "nameEn": "University of Taipei",
+    "shortName": "北市大 (UTaipei)",
+    "campuses": [
+      {
+        "id": "boai",
+        "nameZh": "博愛校區",
+        "nameEn": "Bo-Ai Campus",
+        "address": "10048 臺北市中正區愛國西路1號",
+        "mainPhone": "(02) 2311-3040",
+        "safetyPhone24h": "02-2371-4063",
+        "theme": "城市、人文、教育、藝術與學術文化",
+        "transitNote": "鄰近捷運中正紀念堂站、小南門站（愛國西路與重慶南路交會處）。"
+      },
+      {
+        "id": "tianmu",
+        "nameZh": "天母校區",
+        "nameEn": "Tian-Mu Campus",
+        "address": "11153 臺北市士林區忠誠路二段101號",
+        "mainPhone": "(02) 2871-8288",
+        "safetyPhone24h": "02-2871-9222",
+        "theme": "運動、競技、自然、健康與活力",
+        "transitNote": "位於士林區忠誠路二段、忠誠路二段207巷、東山路與士東路之間，鄰近大葉高島屋與天母棒球場。"
+      }
+    ],
+    "interCampusDisclaimer": "「北市大新生島」採無縫整合六角微縮群島設計：西側融入博愛校區人文實景意象，東側融入天母校區運動自然意象，並將相關業務整合於主題區塊中，每區均含多項可點選細項。島上高架快線與步道為虛擬導覽連結，實際跨校區通勤請搭乘臺北市大眾運輸（捷運淡水信義線轉乘公車）。"
+  },
+  "emergencyResources": [
+    {
+      "id": "emg-boai-safety",
+      "title": "博愛校區 24 小時校安中心專線",
+      "phone": "02-2371-4063",
+      "location": "博愛校區行政大樓 1 樓、3 樓（生輔暨校安組）",
+      "description": "24 小時校園安全通報、緊急事件協助、反霸凌通報與遺失物招領。",
+      "source": "01_life_safety.pptx (S11, S14, S15)"
+    },
+    {
+      "id": "emg-tianmu-safety",
+      "title": "天母校區 24 小時校安中心專線",
+      "phone": "02-2871-9222",
+      "location": "天母校區行政科資大樓 2 樓（分區學務組）",
+      "description": "24 小時校園安全通報、緊急事件協助、反霸凌通報與遺失物招領。",
+      "source": "01_life_safety.pptx (S11, S14, S15)"
+    },
+    {
+      "id": "emg-anti-bullying",
+      "title": "教育部反霸凌投訴專線",
+      "phone": "1953",
+      "location": "全國 24 小時專線",
+      "description": "知悉疑似校園霸凌事件時，應立即向學校權責人員（學務處）通報，亦可撥打 1953。",
+      "source": "01_life_safety.pptx (S11)"
+    },
+    {
+      "id": "emg-counseling",
+      "title": "學生輔導中心（心理支持資源）",
+      "phone": "博愛 (02) 2311-3040 / 天母 (02) 2871-8288",
+      "location": "博愛校區勤樸樓 3 樓 / 天母校區行政大樓 2 樓",
+      "description": "提供個別諮商、成長團體、微光電影院與溫暖保密的陪伴。AI 導覽員僅提供資訊指引，不取代專業心理諮商。",
+      "source": "11_counseling_center.pdf (P4-P6)"
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic-academic-affairs",
+      "landmarkId": "zone-01-academic",
+      "campus": "boai",
+      "category": "教務與選課",
+      "title": "博愛核心：註冊繳費、選課與學分規劃",
+      "summary": "整合教務處註冊組與課務組所有新生必辦事項：繳費註冊、大一選課期程、網路加退選釋出機制與跨領域學分學程。",
+      "keyFacts": [
+        "115-1 繳費時間：115 年 9 月 1 日至 9 月 7 日止；校務系統帳號為學號、預設密碼為西元生日八碼。",
+        "大一學分規定：每學期下限 16 學分、上限 26 學分。",
+        "選課關鍵日：志願序 9/1–9/2 12:00、新生網路選課 9/2 19:00–9/3 10:00、全校加退選 9/3–9/13 17:00、網路確認 9/16–9/18 17:00。"
+      ],
+      "subItems": [
+        { "id": "sub-01-1", "title": "註冊繳費與校務帳號", "badge": "註冊", "detail": "115-1 學期繳費時間為 115 年 9 月 1 日(二)至 9 月 7 日(五)止。校務系統 (my.utaipei.edu.tw) 帳號為學號，預設密碼為西元出生年月日八碼。", "offset": [-2.2, 2.5, 1.8], "source": "05_academic_affairs.pptx S6, S18" },
+        { "id": "sub-01-2", "title": "大一選課時程表", "badge": "選課", "detail": "新生志願序(通識/體育) 9/1 09:00–9/2 12:00（9/2 17:00 放榜）；新生網路選課 9/2 19:00–9/3 10:00；全校網路加退選 9/3 10:00–9/13 17:00；網路選課確認 9/16–9/18 17:00。", "offset": [0.0, 3.0, -1.0], "source": "05_academic_affairs.pptx S15" },
+        { "id": "sub-01-3", "title": "學分上下限與超修", "badge": "學分", "detail": "大一每學期下限 16 學分、上限 26 學分。前一學期平均在全班前五分之一者得加選 1 門課(2–3學分)；修讀輔系/雙主修/學程經核准得加選 2 門課(4學分)。", "offset": [2.2, 2.4, 1.4], "source": "05_academic_affairs.pptx S10" },
+        { "id": "sub-01-4", "title": "每日名額釋出機制", "badge": "加退選", "detail": "網路加退選期間每天 08:00、12:00、17:00 固定釋放前一時段退選名額；前 10 分鐘（07:50、11:50、16:50）系統整合暫不開放退選。", "offset": [-1.8, 2.3, -2.0], "source": "05_academic_affairs.pptx S30-S31" },
+        { "id": "sub-01-5", "title": "跨領域學分學程與微學分", "badge": "跨領域", "detail": "全校設有多項跨領域學分學程（兒童發展、英語商務、財務工程、行銷與數據分析等）；微學分累積滿 9 小時採計 0.5 學分，畢業最高採計 4 學分。", "offset": [2.0, 2.6, -1.8], "source": "05_academic_affairs.pptx S12-S13" }
+      ],
+      "officeLocation": "博愛校區行政大樓 T103 室 / 天母校區行政大樓 1 樓",
+      "contacts": ["博愛 (02) 2311-3040 分機 1112 / 1122 / 1123", "天母 (02) 2871-8288 分機 7504 / 7515"],
+      "officialUrl": "https://reg.utaipei.edu.tw/index.php?Lang=zh-tw",
+      "source": { "file": "05_academic_affairs.pptx", "slides": "S1-S36", "year": "115學年度 (2026)" },
+      "tags": ["選課", "註冊", "學分", "校務系統", "加退選", "微學分", "學分學程"]
+    },
+    {
+      "id": "topic-life-safety",
+      "landmarkId": "zone-02-safety-aid",
+      "campus": "boai",
+      "category": "助學與校安",
+      "title": "生輔與校安守護港：減免、就貸與 24H 校安",
+      "summary": "整合學雜費減免、不利處境助學、就學貸款、急難救助、操行缺曠、反霸凌通報與 24 小時雙校區校安守護。",
+      "keyFacts": [
+        "學雜費減免：115 年 6/2–9/18 17:00；就學貸款：9/1 09:00–9/23 17:00（在學期間免息）。",
+        "不利處境助學金：10/1–10/20 申請；生活助學金每學期 19,200 元（3 個月完成 90 小時服務學習）。",
+        "24H 校安專線：博愛 02-2371-4063、天母 02-2871-9222；教育部反霸凌專線 1953。"
+      ],
+      "subItems": [
+        { "id": "sub-02-1", "title": "24H 校安與反霸凌專線", "badge": "校安", "detail": "博愛校安專線 02-2371-4063、天母校安專線 02-2871-9222 全年 24 小時守護；教育部反霸凌投訴專線 1953。", "offset": [-1.2, 3.6, -0.8], "source": "01_life_safety.pptx S11, S15" },
+        { "id": "sub-02-2", "title": "學雜費減免優待", "badge": "減免", "detail": "辦理時間：115 年 6 月 2 日 08:00 至 9 月 18 日 17:00 止。適用低收/中低收、身障生及子女、原住民、特境家庭、軍公教遺族、現役軍人子女。", "offset": [1.8, 2.3, 0.5], "source": "01_life_safety.pptx S3" },
+        { "id": "sub-02-3", "title": "就學貸款（免息條件）", "badge": "就貸", "detail": "辦理時間：115 年 9 月 1 日 09:00 至 9 月 23 日 17:00。家庭年收 120 萬以下(A級)免息；120–148 萬(B級)或 148 萬以上(C級)依兄弟姊妹/子女人數符合條件亦享在學免息。", "offset": [0.2, 2.2, 2.1], "source": "01_life_safety.pptx S6-S7" },
+        { "id": "sub-02-4", "title": "不利處境助學與急難救助", "badge": "助學", "detail": "助學金 115 年 10/1–10/20 申請（第二學期扣抵）；生活助學金每學期 19,200 元；另有校內急難慰助、教育儲蓄戶與行天宮等急難濟助。", "offset": [-2.2, 2.1, 1.5], "source": "01_life_safety.pptx S4-S5" },
+        { "id": "sub-02-5", "title": "缺曠操行、申訴與招領", "badge": "學規", "detail": "操行基本分 85 分；一學期曠課達 45 小時應予退學；對懲處不服得於 14 日內書面申訴；遺失物可至生輔組及分區學務組招領。", "offset": [2.0, 2.1, -1.8], "source": "01_life_safety.pptx S9-S12" }
+      ],
+      "officeLocation": "博愛校區行政大樓 1、3 樓 / 天母校區行政科資大樓 2 樓",
+      "contacts": ["博愛校安 02-2371-4063", "天母校安 02-2871-9222"],
+      "officialUrl": "https://service.utaipei.edu.tw/p/412-1034-8300.php?Lang=zh-tw",
+      "source": { "file": "01_life_safety.pptx", "slides": "S1-S16", "year": "115學年度 (2026)" },
+      "tags": ["就學貸款", "減免", "助學金", "校安", "霸凌", "拾得物", "急難救助"]
+    },
+    {
+      "id": "topic-library",
+      "landmarkId": "zone-03-library-dev",
+      "campus": "boai",
+      "category": "圖書與學習",
+      "title": "圖書與數位學習港：60 冊通閱 × 教發深耕",
+      "summary": "將雙校區圖書館資源與教學發展中心（ee-class、tms+、新生第一哩路、證照獎勵、陽光幼苗）整合為新生學習補給基地。",
+      "keyFacts": [
+        "新生圖書館帳號於開學日統一開通，可借 60 冊/60 天/續借 3 次，兩校區皆設 24H 自助還書機並支援跨館通閱。",
+        "教發中心推動 ee-class、tms+ 自主學習與「新生第一哩路」3 階段任務紀念禮品。",
+        "考取非畢業門檻證照最高獎勵 2,000 元；「陽光幼苗」學習輔導獎助金每次 7,500–35,000 元。"
+      ],
+      "subItems": [
+        { "id": "sub-03-1", "title": "60 冊借閱與兩校區通閱", "badge": "圖書館", "detail": "開學日開通帳號！憑學生證可借 60 冊、借期 60 天、無預約可續借 3 次（逾期每日每冊罰 3 元）。兩校區圖書可線上調閱並跨館歸還，均設 24H 自助還書機。", "offset": [-1.2, 3.2, -0.8], "source": "09_library.pdf P13-P24" },
+        { "id": "sub-03-2", "title": "博愛 B1–6F 與天母館樓層", "badge": "空間", "detail": "博愛 B1 自習區、1F 共享區與 AI 電子書牆、2F 多媒體(Kmovie/MOD)、3F 麟洋廳、4F STEM 繪本、5–6F 西文與論文；討論室限 3 人以上預約。", "offset": [1.8, 2.1, 1.5], "source": "09_library.pdf P3-P12, P51" },
+        { "id": "sub-03-3", "title": "22 所大學館際合作與電子書", "badge": "資源", "detail": "可換領臺大、師大、政大、臺科大等 22 所大學借書證；校外登入校務帳號即可使用 HyRead、華藝、UDN、Hami 書城與 EBSCO/JSTOR 資料庫。", "offset": [-2.2, 2.2, 1.5], "source": "09_library.pdf P37-P49" },
+        { "id": "sub-03-4", "title": "新生第一哩路與 tms+ 平台", "badge": "教發", "detail": "ee-class 處理課堂作業教材，tms+ 提供線上微課程（部分可抵通識微學分）；完成新生第一哩路 3 階段任務可獲手機掛繩、楓木 USB 或帽款禮品。", "offset": [2.2, 2.5, -1.6], "source": "08_teaching_development.pptx S3-S7" },
+        { "id": "sub-03-5", "title": "證照獎勵與陽光幼苗補助", "badge": "獎補助", "detail": "證照獎勵第一級 2,000 元、第二級 1,200 元、第三級 800 元；另設英檢報名費補助；陽光幼苗學習輔導獎助每次 7,500–35,000 元。", "offset": [-2.2, 2.4, -1.8], "source": "08_teaching_development.pptx S9-S13" }
+      ],
+      "officeLocation": "博愛/天母圖書館 ＆ 教發中心高教深耕辦公室",
+      "contacts": ["圖書館博愛 2311-3040#2141 / 天母 2871-8288#1111", "陽光幼苗 2311-3040#1822 / 2871-8288#7647"],
+      "officialUrl": "https://www.facebook.com/UTlib",
+      "source": { "file": "09_library.pdf & 08_teaching_development.pptx", "slides": "P1-P60 / S1-S16", "year": "115學年度 (2026)" },
+      "tags": ["圖書館", "借書", "通閱", "ee-class", "tms+", "證照獎勵", "陽光幼苗", "麟洋廳"]
+    },
+    {
+      "id": "topic-general-education",
+      "landmarkId": "zone-04-gen-ed",
+      "campus": "boai",
+      "category": "通識與都市",
+      "title": "通識全人與都市研究院：護照、英檢與跨校修課",
+      "summary": "規劃全人教育通識課程架構、大一國英文與體育排課、英檢抵免學分、都市研究院跨領域學程與通識教育護照。",
+      "keyFacts": [
+        "畢業前須修畢「資訊應用與設計類課群」至少 2 學分；112 學年度起英文必修 6 學分。",
+        "分類選修與共同選修均可跨校區修課；通識護照集滿 5 次活動期末可申請獎勵。",
+        "英檢達標可抵免大一英文 4 學分＋英檢課程 2 學分（建議 9/16 前申請）。"
+      ],
+      "subItems": [
+        { "id": "sub-04-1", "title": "通識課程架構與跨校修課", "badge": "架構", "detail": "須修畢資訊應用與設計類課群至少 2 學分、英文必修 6 學分；分類選修與共同選修均可跨校區修課。", "offset": [0.0, 2.7, -0.5], "source": "06_general_education.pptx S3-S4" },
+        { "id": "sub-04-2", "title": "第一階段志願序選課限制", "badge": "志願序", "detail": "9/1 09:00–9/2 12:00 志願序階段，通識分類領域至多中籤 2 門、共同選修至多 1 門，不可人工加簽；9/3 起第二階段無門數限制。", "offset": [-2.2, 2.2, 1.4], "source": "06_general_education.pptx S8" },
+        { "id": "sub-04-3", "title": "英語能力檢定抵免學分", "badge": "英檢", "detail": "通過全民英檢中級/中高級/高級複試或對應證照，可依系別抵免大一英文 4 學分及英檢課程 2 學分；建議 9/16 加退選截止前申請並自行退選。", "offset": [2.2, 2.2, 1.2], "source": "06_general_education.pptx S9-S12" },
+        { "id": "sub-04-4", "title": "都市研究院 12 大學分學程", "badge": "都市院", "detail": "綜理大數據 AI、ESG 永續發展、都市更新、室內設計、社會處方箋、媒體數位應用等 12 項通識跨領域學分學程（utsus.utaipei.edu.tw）。", "offset": [1.8, 2.4, -2.0], "source": "06_general_education.pptx S13" },
+        { "id": "sub-04-5", "title": "通識教育護照與北市大講座", "badge": "護照", "detail": "每學期參加通識中心講座/活動 3 次＋校內外其他活動 2 次（共 5 次，班代服務 4 小時可抵 1 次），期末可申請獎勵。", "offset": [-2.0, 2.2, -1.8], "source": "06_general_education.pptx S14-S15" }
+      ],
+      "officeLocation": "博愛校區行政大樓 4 樓 T405 / 天母校區科資大樓 4 樓 D408",
+      "contacts": ["博愛活動 2311-3040#1162 / 課程 #1163", "天母課程 2871-8288#3204"],
+      "officialUrl": "https://utsus.utaipei.edu.tw/",
+      "source": { "file": "06_general_education.pptx", "slides": "S1-S17", "year": "115學年度 (2026)" },
+      "tags": ["通識", "英檢抵免", "通識護照", "都市研究院", "北市大講座"]
+    },
+    {
+      "id": "topic-teacher-education",
+      "landmarkId": "zone-05-teacher-ed",
+      "campus": "boai",
+      "category": "師培與職涯",
+      "title": "百年師培與職涯燈塔：紅磚勤樸 × 公費生與實習",
+      "summary": "以博愛紅磚勤樸樓意象承襲百年師培傳統，整合師資生甄選、每月 8,000 元師培獎學金、公費生制度、教育實習與 UCAN 職涯諮詢。",
+      "keyFacts": [
+        "師資生分「甄試生」（入學即具資格或系所甄選）與「甄選生」（每年 4–6 月師培中心辦理）。",
+        "師資培育獎學金每月 8,000 元；公費生享學雜住宿費、每月 4,300 元生活津貼，畢業分發服務至少 6 年。",
+        "提供職業適性測驗、一對一職涯諮詢、企業參訪與職場講座。"
+      ],
+      "subItems": [
+        { "id": "sub-05-1", "title": "取得師資生雙管道", "badge": "師資生", "detail": "全師培學系（教育/英教/幼教/特教）入學即具資格，並行師培學系依系所甄選；其他在學生可參加每年 4–6 月師培中心甄選。", "offset": [0.0, 3.2, -0.8], "source": "07_teacher_education.pptx S5" },
+        { "id": "sub-05-2", "title": "師培獎學金每月 8,000 元", "badge": "獎學金", "detail": "分一般、雙語、特幼、幼教師資生名額，每月核發 8,000 元；須完成弱勢服務 36 小時、教育研習 6 小時與中心服務 10 小時。", "offset": [-2.2, 2.2, 1.5], "source": "07_teacher_education.pptx S6" },
+        { "id": "sub-05-3", "title": "三週集中實習與半年實習", "badge": "實習", "detail": "通過教師資格考試後進行半年教育實習（8–1 月或 2–7 月），成績及格即取得合格教師證書；另於學期中辦理三週集中實習。", "offset": [2.0, 2.3, 1.6], "source": "07_teacher_education.pptx S7-S8" },
+        { "id": "sub-05-4", "title": "師資培育公費生權益與義務", "badge": "公費生", "detail": "享有學雜費、住宿費、每學期書籍費 3,000 元、每月生活津貼 4,300 元；須維持學業德育 80 分以上，分發後至少服務 6 年。", "offset": [-2.2, 2.3, -1.6], "source": "07_teacher_education.pptx S11-S13" },
+        { "id": "sub-05-5", "title": "UCAN 職涯測評與諮詢", "badge": "職涯", "detail": "不分師培生皆可預約一對一職涯諮詢師、使用 UCAN 職業適性測驗、參加企業職場參訪與產業趨勢講座。", "offset": [2.2, 2.4, -1.6], "source": "07_teacher_education.pptx S9-S10" }
+      ],
+      "officeLocation": "博愛校區勤樸樓 / 天母校區分區窗口",
+      "contacts": ["博愛小教 2311-3040#8321 / 幼特教 #8332", "天母窗口 2871-8288#3702"],
+      "officialUrl": "https://www.utaipei.edu.tw/",
+      "source": { "file": "07_teacher_education.pptx", "slides": "S1-S15", "year": "115學年度 (2026)" },
+      "tags": ["師培", "教育學程", "公費生", "教育實習", "職涯諮詢", "獎學金"]
+    },
+    {
+      "id": "topic-counseling",
+      "landmarkId": "zone-06-counseling",
+      "campus": "boai",
+      "category": "心理與藝文",
+      "title": "微光學輔與中正藝文：暖心諮商 × 北市大校歌",
+      "summary": "結合「學生輔導中心」的微光電影院、向日葵志工與保密個別諮商，以及「中正堂與藝文劇場」的臺北市立大學校歌精神。",
+      "keyFacts": [
+        "學輔中心（博愛勤樸樓 3F / 天母行政大樓 2F）提供全程保密個別諮商、微光電影院與成長團體。",
+        "AI 導覽不取代正式心理諮商；歡迎加入向日葵志工團或楓帆義工社。",
+        "校歌：「巍巍北市大，近悅遠來…文理體藝，風華豪邁；研術重務，開創新未來。」"
+      ],
+      "subItems": [
+        { "id": "sub-06-1", "title": "全程保密個別諮商", "badge": "學輔", "detail": "學業壓力、感情人際、家庭議題、生涯迷惘或心情悶悶時，皆可至博愛勤樸樓 3F 或天母行政大樓 2F 預約個別諮商（全程保密）。", "offset": [-1.8, 2.6, -0.8], "source": "11_counseling_center.pdf P3-P6" },
+        { "id": "sub-06-2", "title": "微光電影院與成長團體", "badge": "電影院", "detail": "學輔中心定期舉辦微光電影院、主題成長團體、心理講座與心靈書籍/DVD 借閱，亦招募向日葵志工團與楓帆義工社。", "offset": [1.8, 2.6, -0.6], "source": "11_counseling_center.pdf P5, P11" },
+        { "id": "sub-06-3", "title": "中正堂與北市大官方校歌", "badge": "校歌", "detail": "「巍巍北市大，近悅遠來；名揚國際，享譽全臺；教化育民，成就全才；繼往開來，樂明心信；己立立人，誠樸求實、博學創新；知識活力，卓越精彩；健康管理，生活主宰；文理體藝，風華豪邁；研術重務，開創新未來。」", "offset": [0.0, 2.4, 2.0], "source": "10_school_anthem.pptx S1-S6" }
+      ],
+      "officeLocation": "博愛勤樸樓 3F / 中正堂 / 天母行政大樓 2F",
+      "contacts": ["博愛 (02) 2311-3040", "天母 (02) 2871-8288"],
+      "officialUrl": "https://service.utaipei.edu.tw/p/412-1034-8300.php?Lang=zh-tw",
+      "source": { "file": "11_counseling_center.pdf & 10_school_anthem.pptx", "slides": "P1-P16 / S1-S6", "year": "115學年度 (2026)" },
+      "tags": ["學輔中心", "心理諮商", "微光電影院", "志工", "校歌", "中正堂"]
+    },
+    {
+      "id": "topic-clubs-student-council",
+      "landmarkId": "zone-07-clubs-utsa",
+      "campus": "tianmu",
+      "category": "社團與學生會",
+      "title": "青春祭典大街：社團博覽會 × 第 13 屆學生會",
+      "summary": "融合課外活動組的社團博覽會與天母體育館外圍市集，加上第 13 屆學生會（UTSA）的新生茶會、蘋果節與北市大藝術節主舞台！",
+      "keyFacts": [
+        "115 學年度社團博覽會於天母體育館外圍舉辦；上學期有校慶園遊會、下學期有蘋果節與畢業典禮。",
+        "第 13 屆學生會設六大行政部門＋學生議會；2026–27 預告：9/6 新生茶會、9–11 月 Campus Rising、3 月免費蘋果節、4–5 月北市大藝術節。",
+        "學生會費 $175，享活動優先報名權與會員優惠。"
+      ],
+      "subItems": [
+        { "id": "sub-07-1", "title": "115 社團博覽會（體育館外圍）", "badge": "社團", "detail": "課外活動組輔導全校各性質社團，歡迎新生至體育館外圍參觀熱血多元社團攤位，另支援寒暑假帶動中小學營隊經費申請。", "offset": [-1.8, 2.8, -1.0], "source": "02_extracurricular_clubs.pptx S3-S4" },
+        { "id": "sub-07-2", "title": "學生會組織與學生議會", "badge": "UTSA", "detail": "第 13 屆學生會行政部門含秘書、總務、公關、文化、學權、資訊六部；立法部門「學生議會」代表全校參與學校重要決策會議。", "offset": [1.8, 2.4, -1.2], "source": "04_student_council.pdf P4-P11" },
+        { "id": "sub-07-3", "title": "9/6 新生茶會與 Campus Rising", "badge": "上學期", "detail": "9/6 新生茶會免費參與附精緻點心禮物；9–11 月 Campus Rising 校園新聲造星計畫與街聲合作歌唱比賽，搭配 11 月校慶園遊會。", "offset": [-2.0, 2.2, 1.8], "source": "04_student_council.pdf P13" },
+        { "id": "sub-07-4", "title": "3 月蘋果節與 4–5 月藝術節", "badge": "下學期", "detail": "3 月北市大經典傳統「蘋果節」免費領取蘋果；4–5 月「北市大藝術節」有歌手樂團、徹夜觀影、市集擺攤與社團展演。", "offset": [2.0, 2.5, 1.6], "source": "04_student_council.pdf P13-P14" }
+      ],
+      "officeLocation": "博愛行政大樓 1F 課外組 / 天母行政大樓 2F 分區學務組",
+      "contacts": ["博愛課外組 2311-3040#1221、1222", "天母學務組 2871-8288#7922"],
+      "officialUrl": "https://service.utaipei.edu.tw/p/412-1034-8300.php?Lang=zh-tw",
+      "source": { "file": "02_extracurricular_clubs.pptx & 04_student_council.pdf", "slides": "S1-S5 / P1-P15", "year": "115學年度 (2026)" },
+      "tags": ["社團", "社團博覽會", "學生會", "蘋果節", "藝術節", "新生茶會"]
+    },
+    {
+      "id": "topic-health-sports",
+      "landmarkId": "zone-08-sports-health",
+      "campus": "tianmu",
+      "category": "運動與健康",
+      "title": "天母運動與健康灣：田徑場、詩欣館 × 學保無菸",
+      "summary": "以天母田徑場、水藍拱頂詩欣館與棒球場地標為舞臺，整合大一體育規範、學生平安保險、性健康 U=U 與全校無菸政策。",
+      "keyFacts": [
+        "學生平安保險：有事故就醫請保留診斷證明、醫療收據、繳保費證明詢問健促中心（注意不等同旅平險）。",
+        "全面無菸校園：兩校區含周圍人行道全面禁菸，包含紙菸、電子煙（非水蒸氣）與新興菸品。",
+        "大一體育課每學期選 1 種類別、共 4 學期須不同類別；性健康主動篩檢、尊重不歧視（U=U）。"
+      ],
+      "subItems": [
+        { "id": "sub-08-1", "title": "學生平安保險申請須知", "badge": "學保", "detail": "事故或疾病先就醫並保留診斷證明、醫療收據與繳保費證明向兩校區健促中心詢問申請；學保不等同旅遊平安保險，校外旅遊請另行評估。", "offset": [2.0, 2.5, -1.2], "source": "03_health_promotion.pptx S2-S3" },
+        { "id": "sub-08-2", "title": "兩校區全面無菸校園", "badge": "無菸", "detail": "博愛與天母兩校區含周圍人行道全面禁菸！電子煙加熱形成含超細微粒與有害物質之氣膠，絕非單純水蒸氣，無尼古丁亦有害肺部。", "offset": [2.2, 2.2, 1.6], "source": "03_health_promotion.pptx S7-S8" },
+        { "id": "sub-08-3", "title": "性健康保護與 U=U 觀念", "badge": "性健康", "detail": "不能以外表判斷感染狀態，正確使用保險套、有風險主動篩檢與了解 PrEP/PEP；日常上課吃飯握手不傳染 HIV，U=U（穩定治療測不到病毒量即不具性傳染力）。", "offset": [-0.6, 2.8, -1.8], "source": "03_health_promotion.pptx S4-S6" },
+        { "id": "sub-08-4", "title": "天母田徑場與大一體育四學期", "badge": "體育", "detail": "大一體育採自行選課，每學期 1 種類別 × 4 學期（每學期須不同類別）；天母校區具備標準田徑場、多功能草坪、網球/籃球場與水上詩欣館。", "offset": [-1.8, 2.2, 1.6], "source": "06_general_education.pptx S7" }
+      ],
+      "officeLocation": "天母校區田徑場 / 詩欣館 / 兩校區健康促進中心",
+      "contacts": ["博愛 (02) 2311-3040", "天母 (02) 2871-8288"],
+      "officialUrl": "https://service.utaipei.edu.tw/p/412-1034-8300.php?Lang=zh-tw",
+      "source": { "file": "03_health_promotion.pptx & tianmu_map_3d.jpg", "slides": "S1-S9 / 官方地圖", "year": "115學年度 (2026)" },
+      "tags": ["學生平安保險", "健促中心", "無菸校園", "電子煙", "性健康", "U=U", "詩欣館", "田徑場", "大一體育"]
+    },
+    {
+      "id": "topic-computer-safety",
+      "landmarkId": "zone-09-it-security",
+      "campus": "tianmu",
+      "category": "資訊與安全",
+      "title": "計網雲端與校園安全島：Wi-Fi、資安與反詐騙",
+      "summary": "以天母行政科資大樓與 Wi-Fi 雲端塔為地標，提供校園無線網路、單一入口與正版軟體指引，並整合交通與反詐騙宣導。",
+      "keyFacts": [
+        "計網中心提供校園 Wi-Fi、校務單一入口、學生電子信箱與正版軟體資源（詳見 12_computer_center.mp4）。",
+        "校園安全宣導包含交通安全、反詐騙、防制藥物濫用與夜間宿舍安全。"
+      ],
+      "subItems": [
+        { "id": "sub-09-1", "title": "校園 Wi-Fi 與單一入口", "badge": "計網", "detail": "使用校務系統帳號連線校園無線網路、登入學生電子信箱並下載計網中心授權之正版軟體（詳見官方計網中心介紹影片）。", "offset": [-1.0, 3.1, -0.8], "source": "12_computer_center.mp4" },
+        { "id": "sub-09-2", "title": "反詐騙與交通安全宣導", "badge": "宣導", "detail": "提高警覺防範網購分期、假檢警與打工詐騙；騎乘機車與自行車務必注意路口安全與防禦駕駛，遠離毒品與藥物濫用。", "offset": [1.8, 2.6, 1.4], "source": "13_campus_safety.pptx" },
+        { "id": "sub-09-3", "title": "天母科資大樓行政窗口", "badge": "天母窗口", "detail": "天母校區行政大樓 1F 設教務窗口、2F 設分區學務組與學輔中心、科資大樓 4F D408 設通識教育中心窗口。", "offset": [-2.0, 2.2, 1.6], "source": "05/06/11 整合" }
+      ],
+      "officeLocation": "天母校區行政科資大樓 / 博愛校區計網中心",
+      "contacts": ["博愛 (02) 2311-3040", "天母 (02) 2871-8288"],
+      "officialUrl": "https://service.utaipei.edu.tw/p/412-1034-8300.php?Lang=zh-tw",
+      "source": { "file": "12_computer_center.mp4 & 13_campus_safety.pptx", "slides": "官方影片與宣導簡報", "year": "115學年度 (2026)" },
+      "tags": ["計網中心", "Wi-Fi", "校務系統", "校園安全", "反詐騙", "資安"]
+    },
+    {
+      "id": "topic-campus-transit",
+      "landmarkId": "zone-10-transit",
+      "campus": "boai",
+      "category": "雙校區交通",
+      "title": "雙校區跨海快線與真實交通指南",
+      "summary": "位居全島核心的高架快線轉運樞紐，清楚說明博愛（愛國西路 1 號）與天母（忠誠路二段 101 號）之實際大眾運輸通勤攻略。",
+      "keyFacts": [
+        "博愛校區：捷運「中正紀念堂站」或「小南門站」步行可達（愛國西路 1 號）。",
+        "天母校區：捷運淡水信義線至「芝山站／明德站／石牌站」轉公車至天母棒球場／臺北市立大學站（忠誠路二段 101 號）。",
+        "島上高架快線為虛擬導覽設計，實際跨校修課請預留約 45–60 分鐘通勤時間。"
+      ],
+      "subItems": [
+        { "id": "sub-10-1", "title": "博愛校區捷運與公車路線", "badge": "博愛交通", "detail": "位於中正區愛國西路 1 號，搭乘捷運淡水信義線／松山新店線至「中正紀念堂站」7 號出口或「小南門站」步行約 5–8 分鐘。", "offset": [-2.0, 2.3, 1.4], "source": "boai_traffic.jpg" },
+        { "id": "sub-10-2", "title": "天母校區捷運轉乘公車", "badge": "天母交通", "detail": "位於士林區忠誠路二段 101 號，搭捷運淡水信義線至「芝山站／明德站／石牌站」轉乘 206、285、606、685、紅 12 等公車至臺北市立大學站。", "offset": [2.0, 2.3, 1.4], "source": "tianmu_traffic.jpg" },
+        { "id": "sub-10-3", "title": "跨校區修課通勤提醒", "badge": "跨校修課", "detail": "通識分類與共同選修課程皆可跨校修課；實際兩校區相距約 10 公里，排課時建議預留 1–2 節課的空堂以便通勤。", "offset": [0.0, 2.8, -1.2], "source": "06_general_education.pptx S4" }
+      ],
+      "officeLocation": "博愛（愛國西路 1 號）↔ 天母（忠誠路二段 101 號）",
+      "contacts": ["官方交通位置查詢網頁"],
+      "officialUrl": "https://www.utaipei.edu.tw/p/412-1000-36.php?Lang=zh-tw",
+      "source": { "file": "boai_traffic.jpg & tianmu_traffic.jpg", "slides": "官方交通位置圖", "year": "115學年度 (2026)" },
+      "tags": ["交通", "捷運", "公車", "跨校區", "愛國西路", "忠誠路"]
+    }
+  ],
+  "collaborations": [
+    { "id": "col-1", "title": "選課 × 通識志願序連動", "fromLandmarkId": "zone-01-academic", "toLandmarkId": "zone-04-gen-ed", "color": "#e06c4e", "description": "9/1–9/2 新生志願序與全校加退選同步銜接通識分類、英文抵免與大一體育排課。" },
+    { "id": "col-2", "title": "跨校區圖書通閱 × 微學分深耕", "fromLandmarkId": "zone-03-library-dev", "toLandmarkId": "zone-04-gen-ed", "color": "#38bdf8", "description": "教發中心 tms+ 線上微課程與圖書館數位電子書資源，共同支援通識微學分與自主學習。" },
+    { "id": "col-3", "title": "24H 校安 × 暖心學輔守護網", "fromLandmarkId": "zone-02-safety-aid", "toLandmarkId": "zone-06-counseling", "color": "#f59e0b", "description": "生輔暨校安組 24 小時專線與學輔中心保密個別諮商攜手構築全天候校園安全網。" },
+    { "id": "col-4", "title": "百年師培 × 數位教學增能", "fromLandmarkId": "zone-05-teacher-ed", "toLandmarkId": "zone-03-library-dev", "color": "#b44f3e", "description": "師資生可運用圖書館國中小教科書典藏與教發中心證照／英檢補助強化教學專業。" },
+    { "id": "col-5", "title": "雙校區快線 × 跨校修課支援", "fromLandmarkId": "zone-10-transit", "toLandmarkId": "zone-08-sports-health", "color": "#2dd4bf", "description": "透過捷運與公車串聯博愛人文校區與天母運動場館，跨校區選修與借還書無障礙。" },
+    { "id": "col-6", "title": "社團博覽會 × 學生會年度祭典", "fromLandmarkId": "zone-07-clubs-utsa", "toLandmarkId": "zone-06-counseling", "color": "#ec4899", "description": "課外活動組、學生會蘋果節／藝術節與中正堂藝文能量共創精彩大學回憶。" },
+    { "id": "col-7", "title": "運動競技 × 學保與無菸健康", "fromLandmarkId": "zone-08-sports-health", "toLandmarkId": "zone-02-safety-aid", "color": "#4ade80", "description": "運動或外出發生意外時，結合校安即時協助與健康促進中心學生平安保險理賠指引。" },
+    { "id": "col-8", "title": "計網單一入口 × 全校選課圖書系統", "fromLandmarkId": "zone-09-it-security", "toLandmarkId": "zone-01-academic", "color": "#60a5fa", "description": "同一組校務系統帳號串聯選課、圖書館校外資料庫連線、ee-class 與 tms+ 平台。" }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "question": "開學第一週踏進北市大，你最迫不及待想做的第一件事是？",
+        "options": [
+          { "label": "搶到最酷的通識課、研究跨領域學分學程", "archetype": "explorer" },
+          { "label": "衝去社團博覽會與新生茶會交滿新朋友", "archetype": "festival" },
+          { "label": "在天母田徑場奔跑或探索詩欣館運動場館", "archetype": "athlete" },
+          { "label": "先把獎助學金、圖書館借書與校安資源全部摸熟", "archetype": "guardian" }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "週三下午沒有課的空堂，你會出現在島上哪裡？",
+        "options": [
+          { "label": "在圖書館 3F 麟洋廳配電子書，順便刷 tms+ 微學分", "archetype": "explorer" },
+          { "label": "和社團夥伴討論蘋果節或藝術節的攤位企劃", "archetype": "festival" },
+          { "label": "換上運動鞋去體育館打球或戶外草坪伸展", "archetype": "athlete" },
+          { "label": "去學輔中心微光電影院看電影、或在勤樸樓準備師培", "archetype": "guardian" }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "你對大學四年的「隱藏成就」最有興趣的是？",
+        "options": [
+          { "label": "考取多張證照領教發獎勵金＋集滿通識護照", "archetype": "explorer" },
+          { "label": "站上 Campus Rising 舞台或加入第 13 屆學生會", "archetype": "festival" },
+          { "label": "修滿四學期不同種類的體育課，健康滿點", "archetype": "athlete" },
+          { "label": "成為公費生／合格教師，或加入向日葵志工團助人", "archetype": "guardian" }
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "如果遇到選課撞堂或跨校區上課，你的風格是？",
+        "options": [
+          { "label": "精算 08:00/12:00/17:00 名額釋出時間精準出擊", "archetype": "explorer" },
+          { "label": "約同學一起搭捷運轉公車跨校探險順便吃美食", "archetype": "festival" },
+          { "label": "腳力超強，忠誠路跟愛國西路都當作日常熱身", "archetype": "athlete" },
+          { "label": "先查好官方交通圖與教務窗口分機，穩健規劃", "archetype": "guardian" }
+        ]
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "explorer",
+        "name": "斜槓學霸探索家",
+        "tagline": "把通識護照、跨領域學程與 60 冊圖書館藏玩到極致！",
+        "description": "你擅長規劃學習路徑，最適合從「博愛教務核心」、「圖書與數位學習港」與「通識都市研究院」出發，善用 tms+ 微學分與證照獎勵金讓四年含金量爆棚。",
+        "recommendedLandmarkIds": ["zone-01-academic", "zone-03-library-dev", "zone-04-gen-ed"],
+        "badgeColor": "#4f8baa"
+      },
+      {
+        "id": "festival",
+        "name": "校園祭典派對王",
+        "tagline": "從新生茶會、社團博覽會一路嗨到蘋果節與北市大藝術節！",
+        "description": "熱愛人群與活動的你，絕對不能錯過「青春祭典大街」與「中正藝文舞台」，快來認識第 13 屆學生會與百花齊放的校園社團！",
+        "recommendedLandmarkIds": ["zone-07-clubs-utsa", "zone-06-counseling", "zone-10-transit"],
+        "badgeColor": "#ec4899"
+      },
+      {
+        "id": "athlete",
+        "name": "天母陽光競技手",
+        "tagline": "田徑場、詩欣館與無菸健康校園就是你的主場！",
+        "description": "充滿動能的你最適合先探索「天母運動與健康灣」與「計網科資島」，記得大一體育四學期可以挑戰四種不同運動，也別忘了認識學生平安保險保障！",
+        "recommendedLandmarkIds": ["zone-08-sports-health", "zone-07-clubs-utsa", "zone-09-it-security"],
+        "badgeColor": "#e06c4e"
+      },
+      {
+        "id": "guardian",
+        "name": "暖心師培守護者",
+        "tagline": "穩健踏實、溫暖陪伴，打造最有安全感的大學旅程！",
+        "description": "重視安心與成長的你，推薦從「百年師培紅磚園」、「生輔校安守護港」與「微光學輔小屋」啟程，獎助學金、公費生與保密諮商資源都穩穩接住你。",
+        "recommendedLandmarkIds": ["zone-05-teacher-ed", "zone-02-safety-aid", "zone-06-counseling"],
+        "badgeColor": "#67a670"
+      }
+    ]
+  },
+  "quests": [
+    {
+      "id": "quest-boai-core",
+      "title": "博愛人文與學習起步",
+      "description": "探索博愛教務核心、生輔校安港與圖書數位港，一次掌握選課、學貸與借書。",
+      "targetLandmarkIds": ["zone-01-academic", "zone-02-safety-aid", "zone-03-library-dev"],
+      "rewardStamp": "博愛啟航章"
+    },
+    {
+      "id": "quest-holistic",
+      "title": "全人通識與暖心師培",
+      "description": "造訪通識都市院、紅磚師培園與微光學輔藝文區。",
+      "targetLandmarkIds": ["zone-04-gen-ed", "zone-05-teacher-ed", "zone-06-counseling"],
+      "rewardStamp": "全人關懷章"
+    },
+    {
+      "id": "quest-tianmu-life",
+      "title": "天母活力與青春祭典",
+      "description": "打卡社團學生會大街、天母運動健康灣、計網安全島與雙校交通樞紐。",
+      "targetLandmarkIds": ["zone-07-clubs-utsa", "zone-08-sports-health", "zone-09-it-security", "zone-10-transit"],
+      "rewardStamp": "北市大新生島大師章"
+    }
+  ]
+}

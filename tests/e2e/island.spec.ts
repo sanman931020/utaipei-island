@@ -1,0 +1,147 @@
+import { expect, test } from '@playwright/test';
+
+const artifactDir = 'test-results/visual';
+
+test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (err) => (pageErrors.push(err.message), console.log('PAGE ERROR', err.message)));
+  page.on('console', msg => { if (msg.type() === 'error') { pageErrors.push(msg.text()); console.log('CONSOLE ERROR', msg.text()); } });
+
+  await page.goto('./?scene-inspect', { waitUntil: 'networkidle' });
+
+  // 1. Direct panoramic view + Right-hand Freshman Index sidebar visible
+  await expect(page.getByText('THE FRESHMAN INDEX')).toBeVisible();
+  await expect(page.locator('canvas')).toHaveAttribute('data-scene-inspection', /trees/);
+  await page.waitForTimeout(1600);
+  await page.screenshot({ path: `${artifactDir}/30_heart_parity_overview.png` });
+
+  // 2. Click zone 01 in the index -> zooms in & shows multiple clickable sub-items!
+  await page.getByRole('button', { name: /博愛核心．教務選課/ }).first().click();
+  await page.waitForTimeout(1300);
+  await expect(page.getByText('本區整合細項')).toBeVisible();
+  const subitems = page.getByTestId('zone-subitems');
+  for (const button of await subitems.getByRole('button').all()) {
+    await expect(button).toBeVisible();
+    expect(await button.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    })).toBe(true);
+  }
+  await page.getByRole('button', { name: '每日名額釋出機制' }).first().click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${artifactDir}/31_zone_subitems_zoom.png` });
+
+  // 3. Collect stamp & return to index list inside the unified right sidebar
+  await page.getByRole('button', { name: /領取地標印章/ }).click();
+  await expect(page.getByText(/已收集印章/)).toBeVisible();
+  await page.getByRole('button', { name: /返回導覽清單/ }).click();
+
+  // 4. Test Collaborations tab (`協作關係`)
+  await page.getByRole('button', { name: /協作關係/ }).click();
+  await page.getByRole('button', { name: /選課 × 通識志願序連動/ }).click();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `${artifactDir}/32_collaborations_view.png` });
+
+  // 5. Test Role Quiz (`角色`)
+  await page.getByRole('button', { name: /角色/ }).first().click();
+  await expect(page.getByRole('heading', { name: '你是北市大的哪一種新生？' })).toBeVisible();
+  await page.screenshot({ path: `${artifactDir}/33_role_quiz.png` });
+  await page.locator('button').filter({ hasText: '搶到最酷的通識課' }).click();
+  await page.getByRole('button', { name: '關閉角色測驗' }).click();
+
+  // 6. Test Unrestricted Safety (`校安求助`)
+  await page.getByRole('button', { name: /校安求助/ }).click();
+  await expect(page.getByText('02-2371-4063', { exact: true })).toBeVisible();
+  await expect(page.getByText('1953', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '關閉校安視窗' }).click();
+
+  // 7. Test Bird's Eye view (`鳥瞰`) & Sunset (`黃昏`)
+  await page.getByRole('button', { name: '鳥瞰' }).click();
+  await page.getByTitle('黃昏').click();
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${artifactDir}/34_birdeye_sunset.png` });
+
+  await page.getByTitle('夜景').click();
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${artifactDir}/35_night.png` });
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: '3D', exact: true }).click();
+  await expect(page.locator('canvas')).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(pageErrors).toEqual([]);
+});
+
+
+test('all miniature zones, time presets and 360 camera boundaries', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('./?scene-inspect', { waitUntil: 'networkidle' });
+  const canvas = page.locator('canvas');
+  await expect(canvas).toHaveAttribute('data-scene-inspection', /trees/);
+  const sample = async () => JSON.parse((await canvas.getAttribute('data-scene-inspection'))!);
+  expect((await sample()).trees).toBeGreaterThanOrEqual(480);
+  await page.getByRole('button', { name: '名牌', exact: true }).click();
+  const zones = ['圖書殿堂 × 數位深耕', '微光學輔 × 中正藝文', '社團博覽 × 學生會祭典', '天母運動 × 詩欣健康灣', '計網雲端與科資安全島', '百年師培與職涯紅磚園'];
+  for (let i = 0; i < zones.length; i++) {
+    await page.getByRole('button', { name: new RegExp(zones[i]) }).first().click();
+    await page.waitForTimeout(1100);
+    await expect(page.getByRole('complementary', { name: '主題區詳細資訊' })).toBeVisible();
+    await page.screenshot({ path: `${artifactDir}/detail-${i}.png` });
+    await page.getByRole('button', { name: /返回導覽清單/ }).click();
+  }
+  for (const title of ['清晨', '日間', '黃昏', '夜景', '日間']) {
+    await page.getByTitle(title, { exact: true }).click();
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${artifactDir}/time-${title}.png` });
+  }
+  // Starting a manual gesture during a flight must cancel both GSAP tweens.
+  await page.getByRole('button', { name: /博愛核心．教務選課/ }).first().click();
+  await page.mouse.move(450, 680); await page.mouse.down();
+  await page.mouse.move(620, 710, { steps: 5 }); await page.mouse.up();
+  await page.waitForTimeout(300);
+  expect((await sample()).tweening).toBe(false);
+  await page.getByRole('button', { name: /返回導覽清單/ }).click();
+  await page.waitForTimeout(1200);
+  await page.mouse.move(500, 350); await page.mouse.wheel(0, 12000);
+  await page.waitForTimeout(400);
+  for (let i = 0; i < 12; i++) {
+    await page.mouse.move(350, 350); await page.mouse.down();
+    await page.mouse.move(800, 370, { steps: 12 }); await page.mouse.up();
+    await page.waitForTimeout(250);
+    const state = await sample();
+    expect(state.bayNorm).toBeLessThanOrEqual(1.00001);
+    expect(state.camera[1]).toBeGreaterThanOrEqual(7.5);
+    if (i % 4 === 0) await page.screenshot({ path: `${artifactDir}/orbit-${i}.png` });
+  }
+  await page.mouse.move(500, 600); await page.mouse.down();
+  await page.mouse.move(500, 480, { steps: 10 }); await page.mouse.up();
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${artifactDir}/basin-low-angle.png` });
+  for (const [dx, dy] of [[600, 0], [-600, 0], [0, 450], [0, -450]]) {
+    await page.mouse.move(550, 400); await page.mouse.down({ button: 'right' });
+    await page.mouse.move(550 + dx, 400 + dy, { steps: 10 }); await page.mouse.up({ button: 'right' });
+    await page.waitForTimeout(250);
+    const state = await sample();
+    expect(state.bayNorm).toBeLessThanOrEqual(1.00001);
+    expect(Math.abs(state.target[0])).toBeLessThanOrEqual(22);
+    expect(state.target[2]).toBeGreaterThanOrEqual(-14);
+    expect(state.target[2]).toBeLessThanOrEqual(16);
+  }
+  await page.mouse.move(500, 400); await page.mouse.wheel(0, -12000);
+  await page.waitForTimeout(400);
+  expect((await sample()).bayNorm).toBeLessThanOrEqual(1.00001);
+  await page.getByRole('button', { name: /全景/ }).first().click();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${artifactDir}/final-day.png` });
+  await page.waitForTimeout(2500);
+  console.log('Scene inspection:', await sample());
+  console.log('WebGL renderer:', await page.evaluate(() => {
+    const gl = document.querySelector('canvas')?.getContext('webgl2');
+    const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+    return gl && ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unavailable';
+  }));
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,63 @@
+{
+  "project": "UTAIPEI ISLAND｜北市大新生島",
+  "lastChecked": "2026-12-05",
+  "sources": [
+    {
+      "id": "orientation-main",
+      "title": "新生始業輔導課程簡報 (Orientation programme slide)",
+      "url": "https://service.utaipei.edu.tw/p/412-1034-8300.php?Lang=zh-tw",
+      "department": "臺北市立大學 學生事務處",
+      "copyrightYear": "2026",
+      "status": "verified",
+      "items": [
+        { "index": "01", "unit": "生輔暨校安組", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/667727040.pptx", "localFile": "01_life_safety.pptx" },
+        { "index": "02", "unit": "課外活動組", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/871842228.pptx", "localFile": "02_extracurricular_clubs.pptx" },
+        { "index": "03", "unit": "健促中心", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/456995024.pptx", "localFile": "03_health_promotion.pptx" },
+        { "index": "04", "unit": "學生會簡介", "type": "pdf", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/296740677.pdf", "localFile": "04_student_council.pdf" },
+        { "index": "05", "unit": "教務處", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/141216133.pptx", "localFile": "05_academic_affairs.pptx" },
+        { "index": "06", "unit": "通識教育中心", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/152519649.pptx", "localFile": "06_general_education.pptx" },
+        { "index": "07", "unit": "師培中心", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/494772143.pptx", "localFile": "07_teacher_education.pptx" },
+        { "index": "08", "unit": "教發中心", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/878304727.pptx", "localFile": "08_teaching_development.pptx" },
+        { "index": "09", "unit": "圖書館", "type": "pdf", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/320890728.pdf", "localFile": "09_library.pdf" },
+        { "index": "10", "unit": "校歌教唱", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/1992/288509895.pptx", "localFile": "10_school_anthem.pptx" },
+        { "index": "11", "unit": "學輔中心", "type": "pdf", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/225020700.pdf", "localFile": "11_counseling_center.pdf" },
+        { "index": "12", "unit": "計網中心", "type": "mp4", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/625410076.mp4", "localFile": "12_computer_center.mp4" },
+        { "index": "13", "unit": "校園安全宣導", "type": "pptx", "url": "https://service.utaipei.edu.tw/var/file/34/1034/img/2040/402539195.pptx", "localFile": "13_campus_safety.pptx" }
+      ]
+    },
+    {
+      "id": "campus-maps",
+      "title": "校園平面圖與立體配置圖",
+      "url": "https://www.utaipei.edu.tw/p/412-1000-42.php?Lang=zh-tw",
+      "department": "臺北市立大學",
+      "copyrightYear": "2023",
+      "status": "verified",
+      "items": [
+        { "name": "博愛校區平面圖", "url": "https://www.utaipei.edu.tw/var/file/0/1000/img/223/923027633.png", "localFile": "boai_map_2d.png" },
+        { "name": "博愛校區立體平面圖", "url": "https://www.utaipei.edu.tw/var/file/0/1000/img/223/255871239.jpg", "localFile": "boai_map_3d.jpg" },
+        { "name": "天母校區平面圖", "url": "https://www.utaipei.edu.tw/var/file/0/1000/img/205/tpecmap.jpg", "localFile": "tianmu_map_2d.jpg" },
+        { "name": "天母校區立體平面圖", "url": "https://www.utaipei.edu.tw/var/file/0/1000/img/223/202932608.jpg", "localFile": "tianmu_map_3d.jpg" }
+      ]
+    },
+    {
+      "id": "campus-traffic",
+      "title": "交通位置圖",
+      "url": "https://www.utaipei.edu.tw/p/412-1000-36.php?Lang=zh-tw",
+      "department": "臺北市立大學",
+      "copyrightYear": "2023",
+      "status": "verified",
+      "items": [
+        { "name": "博愛校區交通位置圖", "url": "https://www.utaipei.edu.tw/var/file/0/1000/img/205/map.jpg", "localFile": "boai_traffic.jpg" },
+        { "name": "天母校區交通位置圖", "url": "https://www.utaipei.edu.tw/var/file/0/1000/img/205/map-20160902.jpg", "localFile": "tianmu_traffic.jpg" }
+      ]
+    },
+    {
+      "id": "branding-assets",
+      "title": "臺北市立大學校徽與校旗圖檔",
+      "url": "https://sec.utaipei.edu.tw/p/404-1009-33313.php?Lang=zh-tw",
+      "department": "臺北市立大學 秘書室",
+      "copyrightYear": "2026",
+      "status": "verified"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+import { useEffect, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import gsap from 'gsap';
+import { sampleBayClearanceRadius } from './TaipeiBasinBackdrop';
+
+/** Opt-in local QA telemetry. No personal data, storage, requests, or research events. */
+export function SceneInspection() {
+  const gl = useThree(s => s.gl);
+  useEffect(() => {
+    const previous = gl.info.autoReset;
+    gl.info.autoReset = false;
+    return () => { gl.info.autoReset = previous; };
+  }, [gl]);
+  useFrame(() => gl.info.reset(), -2);
+  const last = useRef(0);
+  const timing = useRef({ frames: 0, seconds: 0, fps: 0 });
+  useFrame(({ camera, gl, scene, controls, clock }, dt) => {
+    timing.current.frames++; timing.current.seconds += dt;
+    if (timing.current.seconds >= 1) {
+      timing.current.fps = Math.round(timing.current.frames / timing.current.seconds);
+      timing.current.frames = 0; timing.current.seconds = 0;
+    }
+    if (clock.elapsedTime - last.current < .2) return;
+    last.current = clock.elapsedTime;
+    const radius = sampleBayClearanceRadius(Math.atan2(camera.position.z, camera.position.x));
+    let trees = 0;
+    scene.traverse(o => { if (o instanceof THREE.InstancedMesh && o.name === 'forest-crowns') trees += o.count; });
+    const target = (controls as unknown as { target?: THREE.Vector3 })?.target;
+    gl.domElement.dataset.sceneInspection = JSON.stringify({
+      camera: camera.position.toArray(), target: target?.toArray(),
+      bayNorm: Math.hypot(camera.position.x, camera.position.z) / radius,
+      tweening: gsap.isTweening(camera.position) || Boolean(target && gsap.isTweening(target)),
+      trees, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
+    });
+  }, 2);
+  return null;
+}

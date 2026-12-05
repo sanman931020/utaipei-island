@@ -1,0 +1,218 @@
+{
+  "version": "4.0.0",
+  "world": {
+    "name": "UTAIPEI ISLAND｜北市大新生島",
+    "waterLevel": -0.6,
+    "bridge": {
+      "id": "virtual-cross-island-viaduct",
+      "nameZh": "雙校區跨島高架快線（虛擬導覽連結）",
+      "isVirtual": true,
+      "start": [-20, 2.8, -1.5],
+      "end": [20, 2.8, -1.5]
+    }
+  },
+  "islands": [
+    {
+      "id": "boai",
+      "nameZh": "博愛校區群島",
+      "nameEn": "BO-AI QUARTER",
+      "subtitle": "教務．校安．圖書．師培．學輔",
+      "center": [-8.5, 0, 0.5],
+      "size": [28, 24],
+      "cameraPreset": {
+        "position": [-11, 18, 22],
+        "target": [-9, 0.8, 0.5]
+      },
+      "palette": {
+        "ground": "#f3ede0",
+        "plaza": "#e7decb",
+        "grass": "#85b175",
+        "road": "#808890",
+        "accent": "#df6b4c"
+      },
+      "roads": []
+    },
+    {
+      "id": "tianmu",
+      "nameZh": "天母校區群島",
+      "nameEn": "TIAN-MU QUARTER",
+      "subtitle": "社團．學生會．田徑．詩欣館．計網",
+      "center": [10.0, 0, 0.5],
+      "size": [26, 24],
+      "cameraPreset": {
+        "position": [13, 18, 22],
+        "target": [10.5, 0.8, 0.5]
+      },
+      "palette": {
+        "ground": "#ecf2e6",
+        "plaza": "#dfe8d7",
+        "grass": "#6ea874",
+        "road": "#808991",
+        "accent": "#3b8bb4"
+      },
+      "roads": []
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "zone-01-academic",
+      "campus": "boai",
+      "category": "real-campus",
+      "nameZh": "博愛核心．教務選課",
+      "nameEn": "Bo-Ai Academic Core",
+      "mapIndex": "01",
+      "position": [-4.95, 0.75, 4.35],
+      "rotationY": 0,
+      "size": [10.0, 3.8, 10.0],
+      "style": "hex-academic-gate",
+      "stampTitle": "愛國西路一號啟程",
+      "topicIds": ["topic-academic-affairs"],
+      "shortDesc": "【博愛實景核心】以愛國西路校門與行政大樓為主體，整合註冊繳費、大一選課時程、學分上下限與跨領域學程 5 大細項。",
+      "npc": { "name": "教務小博士", "role": "註冊與課務組", "greeting": "點選區內任一細項按鈕，就能查看 115 學年度選課期程與名額釋出秘訣！", "carryLabel": "正在搬 學分" }
+    },
+    {
+      "id": "zone-02-safety-aid",
+      "campus": "boai",
+      "category": "virtual-context",
+      "nameZh": "生輔助學與校安守護",
+      "nameEn": "Safety & Aid Harbor",
+      "mapIndex": "02",
+      "position": [-14.85, 0.0, 4.35],
+      "rotationY": 0,
+      "size": [10.0, 4.2, 10.0],
+      "style": "hex-safety-harbor",
+      "stampTitle": "24H 校安守護章",
+      "topicIds": ["topic-life-safety"],
+      "shortDesc": "【主題守護港】匯集 24 小時雙校區校安瞭望塔、學雜費減免、就學貸款、不利處境助學與遺失物招領 5 大細項。",
+      "npc": { "name": "校安守護員", "role": "生輔暨校安組", "greeting": "博愛 02-2371-4063、天母 02-2871-9222，24 小時都在這裡守護你！", "carryLabel": "正在搬 安心" }
+    },
+    {
+      "id": "zone-03-library-dev",
+      "campus": "boai",
+      "category": "real-campus",
+      "nameZh": "圖書殿堂 × 數位深耕",
+      "nameEn": "Library & Digital Learning",
+      "mapIndex": "03",
+      "position": [-9.9, 0.0, -4.2],
+      "rotationY": 0,
+      "size": [10.0, 4.4, 10.0],
+      "style": "hex-library",
+      "stampTitle": "60冊數位探索章",
+      "topicIds": ["topic-library"],
+      "shortDesc": "【博愛圖書館 × 教發中心】整合 60 冊兩校區通閱、24H 還書、新生第一哩路、tms+ 微課程與證照獎勵 5 大細項。",
+      "npc": { "name": "館藏貓頭鷹", "role": "圖書館 × 教發中心", "greeting": "開學日開通借書帳號，還能搭配新生第一哩路任務領紀念禮品喔！", "carryLabel": "正在搬 書本" }
+    },
+    {
+      "id": "zone-04-gen-ed",
+      "campus": "boai",
+      "category": "virtual-context",
+      "nameZh": "通識全人與都市研究院",
+      "nameEn": "General Ed & Urban Plaza",
+      "mapIndex": "04",
+      "position": [0.0, 1.45, -4.2],
+      "rotationY": 0,
+      "size": [10.0, 3.8, 10.0],
+      "style": "hex-gen-ed",
+      "stampTitle": "通識護照探索章",
+      "topicIds": ["topic-general-education"],
+      "shortDesc": "【主題都市廣場】匯集通識架構、志願序選課、英檢抵免 6 學分、都市研究院 12 大學分學程與通識教育護照 5 大細項。",
+      "npc": { "name": "通識護照領航員", "role": "通識教育中心", "greeting": "集滿 5 次通識護照活動期末可申請獎勵，快來看看都市研究院學程！", "carryLabel": "正在搬 護照" }
+    },
+    {
+      "id": "zone-05-teacher-ed",
+      "campus": "boai",
+      "category": "real-campus",
+      "nameZh": "百年師培與職涯紅磚園",
+      "nameEn": "Qin-Pu Teacher Ed",
+      "mapIndex": "05",
+      "position": [-19.8, 1.55, -4.2],
+      "rotationY": 0,
+      "size": [10.0, 4.2, 10.0],
+      "style": "hex-teacher-ed",
+      "stampTitle": "紅磚百年師培章",
+      "topicIds": ["topic-teacher-education"],
+      "shortDesc": "【博愛紅磚勤樸樓】整合師資生雙管道、每月 8,000 元師培獎學金、教育實習、公費生制度與 UCAN 職涯諮詢 5 大細項。",
+      "npc": { "name": "師培學姊", "role": "師培與職涯中心", "greeting": "想當老師、申請公費生，或找職涯諮詢師聊未來？這裡通通有！", "carryLabel": "正在搬 夢想" }
+    },
+    {
+      "id": "zone-06-counseling",
+      "campus": "boai",
+      "category": "virtual-context",
+      "nameZh": "微光學輔 × 中正藝文",
+      "nameEn": "Counseling & Arts Stage",
+      "mapIndex": "06",
+      "position": [-9.9, 0.0, 12.9],
+      "rotationY": 0,
+      "size": [10.0, 4.0, 10.0],
+      "style": "hex-counseling",
+      "stampTitle": "微光藝文暖心章",
+      "topicIds": ["topic-counseling"],
+      "shortDesc": "【暖心微光 × 中正堂】結合保密個別諮商、露天微光電影院、向日葵志工與中正堂官方校歌教唱 3 大細項。",
+      "npc": { "name": "向日葵志工", "role": "學輔中心 × 藝文", "greeting": "心情悶悶時來微光小屋聊聊，也能聽聽「文理體藝，風華豪邁」校歌！", "carryLabel": "正在搬 對話" }
+    },
+    {
+      "id": "zone-10-transit",
+      "campus": "boai",
+      "category": "virtual-context",
+      "nameZh": "雙校區交通快線樞紐",
+      "nameEn": "Inter-Campus Transit Hub",
+      "mapIndex": "10",
+      "position": [4.95, 0.15, 4.35],
+      "rotationY": 0,
+      "size": [10.0, 4.0, 10.0],
+      "style": "hex-transit-hub",
+      "stampTitle": "雙校連線通勤章",
+      "topicIds": ["topic-campus-transit"],
+      "shortDesc": "【雙校連線中樞】高架快線貫穿博愛與天母兩區，整合愛國西路捷運、忠誠路公車與跨校區修課通勤攻略 3 大細項。",
+      "npc": { "name": "雙校區嚮導", "role": "交通位置指引", "greeting": "點開看看博愛與天母兩校區最順暢的捷運與公車轉乘路線！", "carryLabel": "正在搬 能量" }
+    },
+    {
+      "id": "zone-07-clubs-utsa",
+      "campus": "tianmu",
+      "category": "real-campus",
+      "nameZh": "社團博覽 × 學生會祭典",
+      "nameEn": "Clubs Fair & UTSA Stage",
+      "mapIndex": "07",
+      "position": [9.9, 0.85, -4.2],
+      "rotationY": 0,
+      "size": [10.0, 4.4, 10.0],
+      "style": "hex-clubs-fair",
+      "stampTitle": "蘋果節社團祭章",
+      "topicIds": ["topic-clubs-student-council"],
+      "shortDesc": "【天母體育館 × 青春舞台】整合社團博覽會帳篷大街、第 13 屆學生會、新生茶會、3 月蘋果節與 4–5 月藝術節 4 大細項。",
+      "npc": { "name": "學生會與社團長", "role": "課外組 × 第13屆 UTSA", "greeting": "體育館外社團博覽會＋超巨紅蘋果祭典，等你來玩遍大學四年！", "carryLabel": "正在搬 蘋果" }
+    },
+    {
+      "id": "zone-08-sports-health",
+      "campus": "tianmu",
+      "category": "real-campus",
+      "nameZh": "天母運動 × 詩欣健康灣",
+      "nameEn": "Tian-Mu Track & Health Bay",
+      "mapIndex": "08",
+      "position": [14.85, 0.65, 4.35],
+      "rotationY": 0,
+      "size": [10.0, 4.4, 10.0],
+      "style": "hex-sports-park",
+      "stampTitle": "天母健康競技章",
+      "topicIds": ["topic-health-sports"],
+      "shortDesc": "【天母田徑場 × 詩欣館】整合大一體育四學期、學生平安保險、全面無菸校園與性健康 U=U 觀念 4 大細項。",
+      "npc": { "name": "健促與田徑大使", "role": "健康促進 × 運動活力", "greeting": "奔馳在天母田徑場之餘，記得無菸校園規定與事故就醫留單據問學保！", "carryLabel": "正在搬 活力" }
+    },
+    {
+      "id": "zone-09-it-security",
+      "campus": "tianmu",
+      "category": "real-campus",
+      "nameZh": "計網雲端與科資安全島",
+      "nameEn": "IT Cloud & Cyber Security",
+      "mapIndex": "09",
+      "position": [19.8, 1.65, -4.2],
+      "rotationY": 0,
+      "size": [10.0, 4.8, 10.0],
+      "style": "hex-it-security",
+      "stampTitle": "數位資安守護章",
+      "topicIds": ["topic-computer-safety"],
+      "shortDesc": "【天母科資大樓 × 雲端塔】整合校園 Wi-Fi 與單一入口、反詐騙與交通安全宣導、天母行政分區窗口 3 大細項。",
+      "npc": { "name": "計網資安尖兵", "role": "計網中心 × 校安宣導", "greeting": "校園無線網路、正版軟體與防詐騙秘笈，都在這座發光雲端塔裡！", "carryLabel": "正在搬 晶片" }
+    }
+  ]
+}
