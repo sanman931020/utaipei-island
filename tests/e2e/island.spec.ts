@@ -19,6 +19,7 @@ test('stage sculpture stays on its pedestal and the illustrated 2D map opens ven
   const { emblemProjection } = await sample();
   expect(emblemProjection.height).toBeCloseTo(.216, 3);
   expect(emblemProjection.upward).toBeCloseTo(1);
+  expect((await sample()).coastalPierLabels).toEqual(['誠信', '求實', '博學', '創新']);
   await page.screenshot({ path: `${artifactDir}/foreground-emblem.png` });
   await expect.poll(async () => (await sample()).sculptureRotation).toBeGreaterThan(first.sculptureRotation + .15);
   const later = await sample();

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { LandmarkConfig } from '@/types/campus';
+import { coastalPiers, COASTAL_PIER_WIDTH } from '../coastalPiers';
 
 export const MAP_WIDTH = 872;
 export const MAP_HEIGHT = 512;
@@ -67,6 +68,30 @@ export function CampusMapArt({ landmarks, campus }: {
         polygon(context, px + (i - 1) * radius * 4, py - 4 + i * 3, radius * 2.2, 6);
         context.fillStyle = ['#638e72', '#88a982', '#749b79'][i]; context.fill();
       }
+    }
+
+    for (const pier of coastalPiers) {
+      const [x, y] = mapPoint(pier.position[0], pier.position[2]);
+      const [right, end] = mapPoint(pier.position[0] + COASTAL_PIER_WIDTH / 2, pier.position[2] + pier.length / 2);
+      const halfWidth = right - x, halfLength = end - y;
+      context.save();
+      context.translate(x, y);
+      context.rotate(-pier.rotation);
+      context.fillStyle = '#78513c';
+      context.fillRect(-halfWidth - 1, -halfLength, halfWidth * 2 + 2, halfLength * 2 + 2);
+      for (let row = -halfLength; row < halfLength; row += 7) {
+        context.fillStyle = '#cc9b72';
+        context.fillRect(-halfWidth, row, halfWidth * 2, Math.min(6, halfLength - row));
+      }
+      context.font = '900 13px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.lineWidth = 2;
+      context.strokeStyle = '#efce9c';
+      context.strokeText(pier.label, 0, halfLength * .24);
+      context.fillStyle = '#34231c';
+      context.fillText(pier.label, 0, halfLength * .24);
+      context.restore();
     }
 
     const tiles = landmarks.map(landmark => {

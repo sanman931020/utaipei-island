@@ -3,6 +3,60 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { CollaborationLink, LandmarkConfig } from '@/types/campus';
 import { useIslandStore } from '@/store/useIslandStore';
+import { coastalPiers, COASTAL_PIER_WIDTH } from '../coastalPiers';
+
+function CoastalPier({ pier }: { pier: (typeof coastalPiers)[number] }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 512;
+    const context = canvas.getContext('2d')!;
+    const plankCount = Math.round(pier.length / .48);
+    const plankHeight = canvas.height / plankCount;
+    const colors = ['#cc9a68', '#cf9e70', '#c49262', '#d3a476'];
+    for (let row = 0; row < plankCount; row++) {
+      const y = row * plankHeight;
+      context.fillStyle = colors[row % colors.length];
+      context.fillRect(0, y, canvas.width, plankHeight + 1);
+      context.fillStyle = '#926440';
+      context.fillRect(0, y, canvas.width, 2);
+      context.fillRect(13, y + 8, 4, 4);
+      context.fillRect(canvas.width - 17, y + 8, 4, 4);
+    }
+    context.font = '900 102px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.lineWidth = 5;
+    context.strokeStyle = '#efce9c';
+    context.strokeText(pier.label, canvas.width / 2, canvas.height * .62);
+    context.fillStyle = '#34231c';
+    context.fillText(pier.label, canvas.width / 2, canvas.height * .62);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 4;
+    return map;
+  }, [pier.label, pier.length]);
+  useEffect(() => () => texture.dispose(), [texture]);
+
+  return (
+    <group position={pier.position} rotation={[0, pier.rotation, 0]} userData={{ coastalPierLabel: pier.label }}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[COASTAL_PIER_WIDTH, .16, pier.length]} />
+        <meshStandardMaterial color="#a6744d" roughness={.85} />
+      </mesh>
+      <mesh position={[0, .084, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[COASTAL_PIER_WIDTH, pier.length]} />
+        <meshStandardMaterial map={texture} roughness={.9} />
+      </mesh>
+      {[-.95, .95].map(x => [-pier.length * .35, 0, pier.length * .35].map(z => (
+        <mesh key={`${x}-${z}`} position={[x, -.42, z]} castShadow>
+          <cylinderGeometry args={[.1, .12, 1, 6]} />
+          <meshStandardMaterial color="#8c5f3a" />
+        </mesh>
+      )))}
+    </group>
+  );
+}
 
 // Exact pointy-top hex radius so center-to-center 9.90 horizontal & 8.55 vertical LOCK EDGE-TO-EDGE with ZERO water cracks!
 export const HEX_RADIUS = 5.74;
@@ -328,26 +382,7 @@ export function ArchipelagoConnections({
         })}
 
       {/* Coastal Wooden Boardwalk Piers extending into the turquoise bay */}
-      {[
-        { pos: [-2.0, 0.22, 13.8] as [number, number, number], rot: 0.2, len: 5.5 },
-        { pos: [19.8, 0.22, 11.2] as [number, number, number], rot: -0.45, len: 4.8 },
-        { pos: [-17.5, 0.22, 11.8] as [number, number, number], rot: 0.45, len: 4.6 },
-      ].map((pier, idx) => (
-        <group key={idx} position={pier.pos} rotation={[0, pier.rot, 0]}>
-          <mesh castShadow receiveShadow>
-            <boxGeometry args={[2.3, 0.16, pier.len]} />
-            <meshStandardMaterial color="#c79568" roughness={0.85} />
-          </mesh>
-          {[-0.95, 0.95].map((px) =>
-            [-pier.len * 0.35, 0, pier.len * 0.35].map((pz) => (
-              <mesh key={`${px}-${pz}`} position={[px, -0.42, pz]} castShadow>
-                <cylinderGeometry args={[0.1, 0.12, 1.0, 6]} />
-                <meshStandardMaterial color="#8c5f3a" />
-              </mesh>
-            ))
-          )}
-        </group>
-      ))}
+      {coastalPiers.map(pier => <CoastalPier key={pier.label} pier={pier} />)}
     </group>
   );
 }
