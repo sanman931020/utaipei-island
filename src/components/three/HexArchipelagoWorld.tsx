@@ -7,6 +7,7 @@ import { coastalPiers, COASTAL_PIER_WIDTH } from '../coastalPiers';
 import { GroundAccentLighting } from './GroundAccentLighting';
 
 function CoastalPier({ pier }: { pier: (typeof coastalPiers)[number] }) {
+  const landingRise = pier.landingRise ?? 0;
   const fixtures = useMemo<[number, number][]>(() => [[-1.04, pier.length * .12], [1.04, pier.length * .12]], [pier.length]);
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
@@ -59,6 +60,17 @@ function CoastalPier({ pier }: { pier: (typeof coastalPiers)[number] }) {
       <group position={[0, .084, 0]}>
         <GroundAccentLighting name={`coastal-pier-lighting-${pier.label}`} fixtures={fixtures} footprint={[COASTAL_PIER_WIDTH, pier.length]} spread={1.85} />
       </group>
+      {landingRise > 0 && [.25, .5, .75, 1].map((fraction, index) => {
+        const height = landingRise * fraction;
+        // The final tread overlaps the coast so the raised ground meets the deck.
+        const z = -pier.length / 2 + 1.18 - index * .42;
+        return (
+          <mesh key={fraction} position={[0, .08 + height / 2, z]} castShadow receiveShadow>
+            <boxGeometry args={[COASTAL_PIER_WIDTH, height, .42]} />
+            <meshStandardMaterial color={index % 2 ? '#ab7951' : '#b3845b'} roughness={.9} />
+          </mesh>
+        );
+      })}
       {[-.95, .95].map(x => [-pier.length * .35, 0, pier.length * .35].map(z => (
         <mesh key={`${x}-${z}`} position={[x, -.42, z]} castShadow>
           <cylinderGeometry args={[.1, .12, 1, 6]} />
