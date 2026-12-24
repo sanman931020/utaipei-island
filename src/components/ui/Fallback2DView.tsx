@@ -44,7 +44,7 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
 
   return (
     <section aria-labelledby="campus-map-title" className={`h-full overflow-y-auto bg-[#edf2e8] px-3 pb-8 pt-44 text-[#173f59] sm:px-5 lg:pt-36 xl:pt-24 ${sidebar ? 'sm:mr-[360px]' : ''}`}>
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="campus-map-title" className="flex items-center gap-2 text-2xl font-black tracking-tight sm:text-3xl">
@@ -62,7 +62,7 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
           </div>
         </div>
 
-        <div className="relative isolate aspect-[100/62] overflow-hidden rounded-[1.45rem] border border-[#90b6ab] bg-[#a6d8d3] shadow-lg" aria-label="雙校區主題地圖">
+        <div className="relative isolate overflow-hidden rounded-[1.45rem] border border-[#90b6ab] bg-[#a6d8d3] shadow-lg" style={{ aspectRatio: MAP_WIDTH / MAP_HEIGHT }} aria-label="雙校區主題地圖">
           <CampusMapArt landmarks={spatial.landmarks} campus={activeCampus} />
           <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-2 sm:flex" aria-label="地圖圖例">
             <span className="rounded-full bg-[#fff7e6] px-2.5 py-1 text-[11px] font-bold text-[#85462d]">博愛 · 紅磚與人文</span>
@@ -82,9 +82,9 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
               title={landmark.nameZh}
               style={{ left: x / MAP_WIDTH * 100 + '%', top: y / MAP_HEIGHT * 100 + '%' }}
               className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-lg p-1 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-[#003B8E] ${shown ? '' : 'opacity-50 hover:opacity-100'}`}>
-              <span className={`relative grid size-8 place-items-center rounded-xl border shadow-sm sm:size-11 ${current ? 'border-white bg-[#003B8E] text-white' : 'border-white/85 bg-[#fffaf0] ' + accent}`}>
+              <span className={`relative grid size-7 place-items-center rounded-lg border shadow-sm sm:size-9 ${current ? 'border-white bg-[#003B8E] text-white' : 'border-white/85 bg-[#fffaf0] ' + accent}`}>
                 {landmark.style === 'hex-academic-gate' ? (
-                  <img className="size-6 object-contain sm:size-8" src={import.meta.env.BASE_URL + 'branding/utaipei-campus-mark.png'} alt="" />
+                  <img className="size-5 object-contain sm:size-7" src={import.meta.env.BASE_URL + 'branding/utaipei-campus-mark.png'} alt="" />
                 ) : <ArtIcon size={20} strokeWidth={1.8} aria-hidden="true" />}
                 {stamped && <Check className="absolute -right-1 -top-1 size-3 rounded-full bg-[#256847] text-white" />}
               </span>

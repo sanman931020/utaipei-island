@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react';
 import type { LandmarkConfig } from '@/types/campus';
 
-export const MAP_WIDTH = 1000;
-export const MAP_HEIGHT = 620;
+export const MAP_WIDTH = 872;
+export const MAP_HEIGHT = 512;
 
 export function mapPoint(x: number, z: number): [number, number] {
-  return [500 + x * 16, 250 + z * 16];
+  return [436 + x * 16, 188 + z * 16];
 }
 
 const SHORE: [number, number, number][] = [
-  [-27.5, 5.5, 2.8], [-28.5, -7.5, 2.3], [-22, 15.5, 2.6], [8, 16.5, 3],
-  [23.5, 11.5, 2.9], [-21.5, -15, 1.7], [6, -14, 2.1],
+  [-24.5, 7.7, 2], [-25.5, -10, 2.3], [-21, 15.4, 2.6], [5.8, 16.5, 3],
+  [23, 11.8, 2.9], [-13.8, -9.9, 1.4], [6, -9.5, 1.6],
 ];
 
 function polygon(context: CanvasRenderingContext2D, x: number, y: number, radius: number, sides = 6) {
@@ -34,18 +34,25 @@ export function CampusMapArt({ landmarks, campus }: {
     if (!context) return;
     context.clearRect(0, 0, MAP_WIDTH, MAP_HEIGHT);
     const water = context.createLinearGradient(0, 0, MAP_WIDTH, MAP_HEIGHT);
-    water.addColorStop(0, '#e0f4ef'); water.addColorStop(.62, '#9dd6d3'); water.addColorStop(1, '#72babf');
+    water.addColorStop(0, '#c5e9e1');
+    water.addColorStop(.48, '#9bd5d2');
+    water.addColorStop(1, '#659fac');
     context.fillStyle = water;
     context.fillRect(0, 0, MAP_WIDTH, MAP_HEIGHT);
 
-    // Repeating fine current lines are kept out of the accessible navigation layer.
-    context.lineWidth = 1;
-    context.strokeStyle = '#f5fffaaa';
-    for (let row = 16; row < MAP_HEIGHT; row += 30) for (let col = (row % 60) * 3; col < MAP_WIDTH; col += 82) {
-      context.beginPath();
-      context.moveTo(col, row);
-      context.quadraticCurveTo(col + 16, row - 4, col + 31, row);
-      context.stroke();
+    context.lineCap = 'round';
+    for (let row = 8; row < MAP_HEIGHT; row += 16) for (let col = ((row * 7) % 71) - 52; col < MAP_WIDTH; col += 69) {
+      const x = col + Math.sin(row * .12 + col * .07) * 13;
+      const y = row + Math.cos(col * .08) * 4;
+      const length = 16 + (Math.sin(col * .15 + row * .04) + 1) * 17;
+      for (const offset of [0, 3]) {
+        context.beginPath();
+        context.moveTo(x + offset * 2, y + offset);
+        context.bezierCurveTo(x + length * .3, y - 4 + offset, x + length * .69, y + 4 + offset, x + length, y - 1 + offset);
+        context.strokeStyle = offset ? '#276a8b38' : '#e5fff4b8';
+        context.lineWidth = offset ? 1 : 1.5;
+        context.stroke();
+      }
     }
     for (const [x, z, radius] of SHORE) {
       const [px, py] = mapPoint(x, z);
@@ -66,6 +73,14 @@ export function CampusMapArt({ landmarks, campus }: {
       const focused = campus === 'overview' || campus === landmark.campus;
       return { landmark, x, y, focused };
     });
+    for (const {x, y} of tiles) {
+      for (const radius of [109, 102, 96]) {
+        polygon(context, x, y + 6, radius);
+        context.strokeStyle = radius === 102 ? '#f2fff0ba' : '#4fa5ab80';
+        context.lineWidth = radius === 102 ? 2 : 4;
+        context.stroke();
+      }
+    }
     for (const tile of tiles) {
       const raised = tile.landmark.position[1];
       polygon(context, tile.x, tile.y + 7 + raised * 3, 93);
@@ -84,6 +99,18 @@ export function CampusMapArt({ landmarks, campus }: {
       polygon(context, tile.x, tile.y, 75);
       context.strokeStyle = boai ? '#a868482d' : '#386e562e';
       context.lineWidth = 1.6; context.stroke();
+
+      context.save();
+      polygon(context, tile.x, tile.y, 85);
+      context.clip();
+      for (let dy = -65; dy <= 70; dy += 9) {
+        for (let dx = -75; dx <= 70; dx += 11) {
+          const shade = Math.sin(dx * .53 + dy * .35 + tile.x);
+          context.fillStyle = shade > .35 ? '#fff8dd70' : boai ? '#995f4421' : '#4e786322';
+          context.fillRect(tile.x + dx + (dy % 2) * 5, tile.y + dy, shade > .35 ? 3 : 2, 1.5);
+        }
+      }
+      context.restore();
     }
     for (let i = 0; i < tiles.length; i++) for (let j = i + 1; j < tiles.length; j++) {
       const a = tiles[i], b = tiles[j];
@@ -91,8 +118,9 @@ export function CampusMapArt({ landmarks, campus }: {
       context.beginPath();
       context.moveTo(a.x + (b.x - a.x) * .31, a.y + (b.y - a.y) * .31);
       context.lineTo(b.x + (a.x - b.x) * .31, b.y + (a.y - b.y) * .31);
-      context.strokeStyle = '#fff7e3cc'; context.lineWidth = 10; context.stroke();
-      context.setLineDash([4, 6]); context.strokeStyle = '#91837188'; context.lineWidth = 1.3; context.stroke();
+      context.strokeStyle = '#8c7462a8'; context.lineWidth = 15; context.stroke();
+      context.strokeStyle = '#fff1d8'; context.lineWidth = 11; context.stroke();
+      context.setLineDash([3, 5]); context.strokeStyle = '#9b7a6588'; context.lineWidth = 1.5; context.stroke();
       context.setLineDash([]);
     }
 
@@ -138,6 +166,23 @@ export function CampusMapArt({ landmarks, campus }: {
 
     for (const { x, y, landmark, focused } of tiles) {
       context.globalAlpha = focused ? 1 : .42;
+      const garden = landmark.campus === 'boai' ? '#88a784' : '#77a17b';
+      for (const direction of [-1, 1]) {
+        const px = x + direction * 47, py = y + 19 + direction * 6;
+        ring(px, py, 11, 5.5, '#aa8d6b');
+        ring(px - 1, py - 2, 9, 4, '#efe2bb');
+        ring(px - 1, py - 3, 7, 3, garden);
+        context.fillStyle = '#705649'; context.fillRect(px - 6, py + 8, 12, 2.5);
+        context.fillStyle = '#eac786'; context.fillRect(px - 6, py + 7, 12, 1.5);
+      }
+      context.beginPath();
+      context.moveTo(x - 35, y + 42);
+      context.quadraticCurveTo(x, y + 58, x + 37, y + 45);
+      context.strokeStyle = '#a4876766'; context.lineWidth = 10; context.stroke();
+      context.strokeStyle = '#fff1d7'; context.lineWidth = 7; context.stroke();
+      context.setLineDash([2, 4]);
+      context.strokeStyle = '#9d795a99'; context.lineWidth = 1; context.stroke();
+      context.setLineDash([]);
       switch (landmark.style) {
         case 'hex-academic-gate': {
           building(x - 15, y - 16, 63, 21, '#6e9eb2');
@@ -244,8 +289,12 @@ export function CampusMapArt({ landmarks, campus }: {
     }
 
     // Small boats at the margins echo the bay without competing with the land markers.
-    for (const [x, y, angle] of [[96, 496, -.3], [958, 157, .18], [386, 57, .2], [825, 541, -.15]]) {
+    for (const [x, y, angle] of [[79, 375, -.3], [829, 260, .18], [344, 37, .2], [707, 426, -.15]]) {
       context.save(); context.translate(x, y); context.rotate(angle);
+      context.beginPath();
+      context.moveTo(-11, 4); context.quadraticCurveTo(-24, 9, -42, 5);
+      context.moveTo(-8, 7); context.quadraticCurveTo(-21, 14, -39, 12);
+      context.strokeStyle = '#ecfff1bd'; context.lineWidth = 1.5; context.stroke();
       ring(1, 4, 14, 4, '#d9f4e9a0');
       face('#a85d4b', [[-10, 0], [10, 0], [5, 5], [-7, 5]]);
       face('#fff2cd', [[0, -17], [0, -1], [-8, -1]]);
@@ -256,7 +305,7 @@ export function CampusMapArt({ landmarks, campus }: {
     // Shore plantings and small paving patterns give each plinth a readable sense of scale.
     for (const { x, y, landmark } of tiles) {
       const seed = Number(landmark.mapIndex);
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < 9; i++) {
         const angle = i * .86 + seed * 1.7;
         const px = x + Math.cos(angle) * 61, py = y + Math.sin(angle) * 61;
         context.beginPath(); context.ellipse(px + 2, py + 4, 7, 4, 0, 0, Math.PI * 2);

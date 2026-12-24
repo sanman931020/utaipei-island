@@ -23,13 +23,20 @@ export function DioramaWater({ color, level, landmarks }: { color: string; level
           float hex = max(p.x*.8660254+p.y*.5, p.x) - 4.97;
           coast = min(coast, hex);
         }
-        float shallows = 1.0-smoothstep(0.0, 4.0, coast);
-        float waves = sin(vWorld.x*2.7 + vWorld.y*1.8 + uTime*.65)
-                    * sin(vWorld.x*.8 - vWorld.y*3.1 - uTime*.43);
-        float glint = pow(max(0.0, waves), 24.0)*.025;
-        float foam = (1.0-smoothstep(.0,.8,coast)) * (.5+.5*sin(coast*9.0-uTime*1.1))*.025;
-        vec3 c = mix(uColor, min(uColor*1.24+vec3(.025,.075,.065), vec3(.8)), shallows*.65);
-        gl_FragColor = vec4(c + waves*.006 + glint + foam, 1.0);
+        float shallows = 1.0 - smoothstep(0.0, 4.5, coast);
+        float crossWave = vWorld.x * .56 - vWorld.y * 1.35 - uTime * .7;
+        float windWave = vWorld.x * .89 + vWorld.y * .78 - uTime * 1.24;
+        float swell = sin(windWave + sin(crossWave) * .55);
+        float chop = sin(crossWave + sin(windWave * .69) * .72);
+        float crest = smoothstep(.67, .99, swell) * smoothstep(-.5, .73, chop);
+        float detail = sin(vWorld.x * 3.4 - vWorld.y * 2.3 + uTime * 1.28);
+        float fineCrest = smoothstep(.73, 1.0, detail) * smoothstep(.18, .89, swell + chop * .22);
+        float shoreWave = .5 + .5 * sin(coast * 5.6 + .37 * sin(crossWave) + uTime * 1.6);
+        float foam = (1.0 - smoothstep(.1, 2.1, coast)) * smoothstep(.78, 1.0, shoreWave);
+        vec3 c = mix(uColor * .76, uColor * 1.17 + vec3(.012, .072, .047), shallows);
+        c *= 1.0 + swell * .13 + chop * .07;
+        c += (uColor * .48 + vec3(.018, .034, .045)) * (crest + fineCrest * .25 + foam * .8);
+        gl_FragColor = vec4(c, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
