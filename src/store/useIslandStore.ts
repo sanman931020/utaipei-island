@@ -111,8 +111,8 @@ interface IslandState {
 const initial = loadPersisted();
 
 export const OVERVIEW_CAMERA: { position: [number, number, number]; target: [number, number, number] } = {
-  position: [6, 30, 48],
-  target: [0, 2, 2],
+  position: [5, 25, 40],
+  target: [0, 1.7, 2],
 };
 
 export const BIRDEYE_CAMERA: { position: [number, number, number]; target: [number, number, number] } = {

@@ -106,8 +106,13 @@ function CameraRig() {
 
   useEffect(() => {
     if (!(camera instanceof THREE.PerspectiveCamera)) return;
-    // Keep the miniature centered in the available viewport beside the fixed index.
-    camera.setViewOffset(size.width, size.height, sidebar && size.width >= 640 ? 180 : 0, 0, size.width, size.height);
+    // Frame the islands in the space left by the fixed index, including narrow screens.
+    const sidebarWidth = sidebar && size.width >= 640 ? 360 : 0;
+    const availableAspect = (size.width - sidebarWidth) / Math.max(size.height, 1);
+    const normalHalfFov = THREE.MathUtils.degToRad(26);
+    const horizontalFit = Math.max(1, .96 / Math.max(availableAspect, .25));
+    camera.fov = Math.min(100, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(normalHalfFov) * horizontalFit)));
+    camera.setViewOffset(size.width, size.height, sidebarWidth / 2, 0, size.width, size.height);
     camera.updateProjectionMatrix();
   }, [camera, size.width, size.height, sidebar]);
 
@@ -173,6 +178,7 @@ function CameraRig() {
   return (
     <OrbitControls
       ref={controlsRef}
+      target={OVERVIEW_CAMERA.target}
       onStart={() => {
         zoomDistance.current = null;
         gsap.killTweensOf(camera.position);
