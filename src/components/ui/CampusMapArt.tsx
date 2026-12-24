@@ -86,11 +86,14 @@ export function CampusMapArt({ landmarks, campus }: {
       context.font = '900 13px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.lineWidth = 2;
-      context.strokeStyle = '#efce9c';
-      context.strokeText(pier.label, 0, halfLength * .24);
-      context.fillStyle = '#34231c';
-      context.fillText(pier.label, 0, halfLength * .24);
+      for (const [index, character] of Array.from(pier.label).entries()) {
+        const offset = halfLength * (-.04 + index * .5);
+        context.lineWidth = 1.5;
+        context.strokeStyle = '#ebc396';
+        context.strokeText(character, 0, offset + .85);
+        context.fillStyle = '#462b1c';
+        context.fillText(character, 0, offset);
+      }
       context.restore();
     }
 

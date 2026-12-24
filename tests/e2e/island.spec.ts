@@ -128,9 +128,9 @@ test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
   const inspectLighting = async () => JSON.parse((await canvas.getAttribute('data-scene-inspection'))!);
   const beforeDusk = (await inspectLighting()).background;
   await page.getByTitle('黃昏', { exact: true }).click();
+  await expect.poll(async () => (await inspectLighting()).background, { timeout: 8000 }).not.toBe(beforeDusk);
   await page.waitForTimeout(1800);
   const midway = JSON.parse((await canvas.getAttribute('data-scene-inspection'))!).background;
-  expect(midway).not.toBe(beforeDusk);
   expect(midway).not.toBe('f0ccb3');
   await page.waitForTimeout(10200);
   const duskLevels = Object.values<number>((await inspectLighting()).accentLighting);

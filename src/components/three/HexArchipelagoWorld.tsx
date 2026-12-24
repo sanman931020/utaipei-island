@@ -25,14 +25,20 @@ function CoastalPier({ pier }: { pier: (typeof coastalPiers)[number] }) {
       context.fillRect(13, y + 8, 4, 4);
       context.fillRect(canvas.width - 17, y + 8, 4, 4);
     }
-    context.font = '900 102px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+    context.font = '900 114px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.lineWidth = 5;
-    context.strokeStyle = '#efce9c';
-    context.strokeText(pier.label, canvas.width / 2, canvas.height * .62);
-    context.fillStyle = '#34231c';
-    context.fillText(pier.label, canvas.width / 2, canvas.height * .62);
+    for (const [index, character] of Array.from(pier.label).entries()) {
+      const x = canvas.width / 2, y = canvas.height * (.48 + index * .25);
+      context.strokeStyle = '#ebc396';
+      context.lineWidth = 3;
+      context.strokeText(character, x, y + 2.5);
+      context.strokeStyle = '#68412a';
+      context.lineWidth = 2;
+      context.strokeText(character, x, y - 1.5);
+      context.fillStyle = '#462b1c';
+      context.fillText(character, x, y);
+    }
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
