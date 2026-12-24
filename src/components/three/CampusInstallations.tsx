@@ -1,25 +1,36 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { foregroundEmblem } from '../foregroundEmblem';
 
 const MARK_URL = import.meta.env.BASE_URL + 'branding/utaipei-campus-mark.png';
 const GOLD = '#ce9f43';
 
-function ForegroundEmblemProjection({ surfaceY }: { surfaceY: number }) {
-  const map = useTexture(import.meta.env.BASE_URL + 'branding/utaipei-foreground-emblem.png');
+function ForegroundEmblemProjection({ surfaceY, radius }: { surfaceY: number; radius: number }) {
+  const { crop, width, height, url } = foregroundEmblem;
+  const map = useTexture(url);
   map.colorSpace = THREE.SRGBColorSpace;
+  const geometry = useMemo(() => {
+    const seal = new THREE.CircleGeometry(radius, 64);
+    const uv = seal.getAttribute('uv');
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(i, (crop.x + uv.getX(i) * crop.size) / width, 1 - (crop.y + (1 - uv.getY(i)) * crop.size) / height);
+    }
+    return seal;
+  }, [radius, crop, width, height]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
   return <mesh
     name="foreground-campus-emblem-face"
     position={[0, surfaceY + .006, 0]}
     rotation={[-Math.PI / 2, 0, -.11]}
   >
-    <planeGeometry args={[4.08, 4.21]} />
+    <primitive object={geometry} attach="geometry" />
     <meshBasicMaterial map={map} toneMapped={false} transparent depthWrite={false} blending={THREE.MultiplyBlending} />
   </mesh>;
 }
 
-export function ForegroundCampusEmblem({ surfaceY }: { surfaceY: number }) {
-  return <Suspense fallback={null}><ForegroundEmblemProjection surfaceY={surfaceY} /></Suspense>;
+export function ForegroundCampusEmblem(props: { surfaceY: number; radius: number }) {
+  return <Suspense fallback={null}><ForegroundEmblemProjection {...props} /></Suspense>;
 }
 
 function CampusMarkFace() {

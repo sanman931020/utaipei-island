@@ -5,6 +5,7 @@ import {
 import { useIslandStore } from '@/store/useIslandStore';
 import type { LandmarkConfig, SpatialLayout } from '@/types/campus';
 import { CampusMapArt, EMBLEM_ISLET, MAP_HEIGHT, MAP_WIDTH, mapPoint } from './CampusMapArt';
+import { foregroundEmblem } from '../foregroundEmblem';
 
 const LANDMARK_ART = {
   'hex-academic-gate': { icon: Landmark, name: '博愛核心' },
@@ -38,6 +39,7 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
   const sidebar = useIslandStore(s => s.showIndexSidebar && !s.stageMode);
   const list = spatial.landmarks.filter(l => activeCampus === 'overview' || l.campus === activeCampus);
   const [emblemX, emblemY] = mapPoint(...EMBLEM_ISLET);
+  const { crop, url, width } = foregroundEmblem;
 
   const openLandmark = (landmark: LandmarkConfig) => {
     selectLandmark(landmark.id);
@@ -65,12 +67,17 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
 
         <div className="relative isolate overflow-hidden rounded-[1.45rem] border border-[#90b6ab] bg-[#a6d8d3] shadow-lg" style={{ aspectRatio: MAP_WIDTH / MAP_HEIGHT }} aria-label="雙校區主題地圖">
           <CampusMapArt landmarks={spatial.landmarks} campus={activeCampus} />
-          <img
-            src={import.meta.env.BASE_URL + 'branding/utaipei-foreground-emblem.png'}
-            alt="前景小島的北市大圓形校徽"
-            className="pointer-events-none absolute w-5 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply sm:w-9"
-            style={{ left: emblemX / MAP_WIDTH * 100 + '%', top: emblemY / MAP_HEIGHT * 100 + '%' }}
-          />
+          <div
+            className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full mix-blend-multiply"
+            style={{ left: emblemX / MAP_WIDTH * 100 + '%', top: emblemY / MAP_HEIGHT * 100 + '%', width: 59 / MAP_WIDTH * 100 + '%' }}
+          >
+            <img
+              src={url}
+              alt="前景小島的北市大圓形校徽"
+              className="absolute max-w-none"
+              style={{ width: width / crop.size * 100 + '%', left: -crop.x / crop.size * 100 + '%', top: -crop.y / crop.size * 100 + '%' }}
+            />
+          </div>
           <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-2 sm:flex" aria-label="地圖圖例">
             <span className="rounded-full bg-[#fff7e6] px-2.5 py-1 text-[11px] font-bold text-[#85462d]">博愛 · 紅磚與人文</span>
             <span className="rounded-full bg-[#f3f7d9] px-2.5 py-1 text-[11px] font-bold text-[#335c45]">天母 · 運動與社團</span>
