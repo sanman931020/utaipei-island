@@ -573,6 +573,9 @@ function Sailboat({
   );
 }
 
+const SATELLITE_SURFACE_Y = .21;
+const SATELLITE_CAP_DEPTH = .14;
+
 function SatelliteIslet({
   position,
   radius,
@@ -594,8 +597,8 @@ function SatelliteIslet({
         <cylinderGeometry args={[radius, radius + 0.45, 0.72, 12]} />
         <meshStandardMaterial color="#e6dac0" roughness={0.9} />
       </mesh>
-      <mesh position={[0, 0.14, 0]} receiveShadow>
-        <cylinderGeometry args={[radius * 0.92, radius * 0.97, 0.14, 12]} />
+      <mesh position={[0, SATELLITE_SURFACE_Y - SATELLITE_CAP_DEPTH / 2, 0]} receiveShadow>
+        <cylinderGeometry args={[radius * 0.92, radius * 0.97, SATELLITE_CAP_DEPTH, 12]} />
         <meshStandardMaterial color={topColor} roughness={0.86} />
       </mesh>
       {children}
@@ -663,7 +666,7 @@ export function TaipeiBasinBackdrop() {
       <SatelliteIslet position={[8, 0, 16.5]} radius={3.3} topColor="#e6eedc">
         <WindTurbine position={[-1.43, 0.21, -1.8]} />
         <WindTurbine position={[1.48, 0.21, -1.22]} />
-        <ForegroundCampusEmblem />
+        <ForegroundCampusEmblem surfaceY={SATELLITE_SURFACE_Y} />
       </SatelliteIslet>
 
       {/* Satellite Islet 5: Beach Umbrellas & Pastel Towels Islet */}

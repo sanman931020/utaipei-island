@@ -37,13 +37,18 @@ export function SceneInspection() {
     const sculpturePosition = sculpture?.getWorldPosition(new THREE.Vector3()).toArray();
     const installations = ['campus-logo-installation', 'golden-mailbox-installation', 'foreground-campus-emblem-face']
       .filter(name => scene.getObjectByName(name));
+    const emblem = scene.getObjectByName('foreground-campus-emblem-face');
+    const emblemProjection = emblem && {
+      height: emblem.getWorldPosition(new THREE.Vector3()).y,
+      upward: emblem.getWorldDirection(new THREE.Vector3()).y,
+    };
 
     const target = (controls as unknown as { target?: THREE.Vector3 })?.target;
     gl.domElement.dataset.sceneInspection = JSON.stringify({
       camera: camera.position.toArray(), target: target?.toArray(),
       bayNorm: Math.hypot(camera.position.x, camera.position.z) / radius,
       tweening: gsap.isTweening(camera.position) || Boolean(target && gsap.isTweening(target)),
-      trees, citizens, sculpturePosition, sculptureRotation: sculpture?.parent?.rotation.y, installations, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
+      trees, citizens, sculpturePosition, sculptureRotation: sculpture?.parent?.rotation.y, installations, emblemProjection, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
       background: scene.background instanceof THREE.Color ? scene.background.getHexString() : null,
     });
   }, 2);

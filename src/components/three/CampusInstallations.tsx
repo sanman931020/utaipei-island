@@ -5,33 +5,21 @@ import * as THREE from 'three';
 const MARK_URL = import.meta.env.BASE_URL + 'branding/utaipei-campus-mark.png';
 const GOLD = '#ce9f43';
 
-function ForegroundEmblemFace() {
+function ForegroundEmblemProjection({ surfaceY }: { surfaceY: number }) {
   const map = useTexture(import.meta.env.BASE_URL + 'branding/utaipei-foreground-emblem.png');
   map.colorSpace = THREE.SRGBColorSpace;
-  return <mesh name="foreground-campus-emblem-face" position={[0, 0, .146]}>
-    <planeGeometry args={[3.75, 3.87]} />
-    <meshBasicMaterial map={map} toneMapped={false} />
+  return <mesh
+    name="foreground-campus-emblem-face"
+    position={[0, surfaceY + .006, 0]}
+    rotation={[-Math.PI / 2, 0, -.11]}
+  >
+    <planeGeometry args={[4.08, 4.21]} />
+    <meshBasicMaterial map={map} toneMapped={false} transparent depthWrite={false} blending={THREE.MultiplyBlending} />
   </mesh>;
 }
 
-export function ForegroundCampusEmblem() {
-  return <group position={[0, .21, .75]} rotation={[0, -.11, 0]}>
-    <mesh position={[0, .085, 0]} castShadow receiveShadow>
-      <boxGeometry args={[4.18, .17, 1.55]} />
-      <meshStandardMaterial color="#e3dbc7" roughness={.84} />
-    </mesh>
-    <mesh position={[0, .25, .21]} castShadow>
-      <boxGeometry args={[3.64, .18, 1.03]} />
-      <meshStandardMaterial color="#003B8E" roughness={.6} />
-    </mesh>
-    <group position={[0, 2.18, -.34]} rotation={[-.30, 0, 0]}>
-      <mesh castShadow>
-        <boxGeometry args={[4, 4.12, .29]} />
-        <meshStandardMaterial color="#003B8E" roughness={.48} />
-      </mesh>
-      <Suspense fallback={null}><ForegroundEmblemFace /></Suspense>
-    </group>
-  </group>;
+export function ForegroundCampusEmblem({ surfaceY }: { surfaceY: number }) {
+  return <Suspense fallback={null}><ForegroundEmblemProjection surfaceY={surfaceY} /></Suspense>;
 }
 
 function CampusMarkFace() {

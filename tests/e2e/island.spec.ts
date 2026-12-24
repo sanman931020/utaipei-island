@@ -16,6 +16,9 @@ test('stage sculpture stays on its pedestal and the illustrated 2D map opens ven
   await expect.poll(async () => (await sample()).installations).toEqual([
     'campus-logo-installation', 'golden-mailbox-installation', 'foreground-campus-emblem-face',
   ]);
+  const { emblemProjection } = await sample();
+  expect(emblemProjection.height).toBeCloseTo(.216, 3);
+  expect(emblemProjection.upward).toBeCloseTo(1);
   await page.screenshot({ path: `${artifactDir}/foreground-emblem.png` });
   await expect.poll(async () => (await sample()).sculptureRotation).toBeGreaterThan(first.sculptureRotation + .15);
   const later = await sample();

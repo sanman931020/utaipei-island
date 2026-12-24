@@ -68,7 +68,7 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
           <img
             src={import.meta.env.BASE_URL + 'branding/utaipei-foreground-emblem.png'}
             alt="前景小島的北市大圓形校徽"
-            className="pointer-events-none absolute w-5 -translate-x-1/2 -translate-y-1/2 rounded border border-[#003B8E] bg-white p-px shadow-sm sm:w-9"
+            className="pointer-events-none absolute w-5 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply sm:w-9"
             style={{ left: emblemX / MAP_WIDTH * 100 + '%', top: emblemY / MAP_HEIGHT * 100 + '%' }}
           />
           <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-2 sm:flex" aria-label="地圖圖例">
