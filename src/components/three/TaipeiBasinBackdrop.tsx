@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useIslandStore } from '@/store/useIslandStore';
+import { ForegroundCampusEmblem } from './CampusInstallations';
 
 function hash2(x: number, z: number): number {
   const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
@@ -658,10 +659,11 @@ export function TaipeiBasinBackdrop() {
         </mesh>
       </SatelliteIslet>
 
-      {/* Satellite Islet 4: Foreground-Right Twin Sustainability Wind Turbines */}
+      {/* Satellite Islet 4: Foreground campus emblem with turbines along the back edge */}
       <SatelliteIslet position={[8, 0, 16.5]} radius={3.3} topColor="#e6eedc">
-        <WindTurbine position={[-0.95, 0.2, 0.2]} />
-        <WindTurbine position={[1.05, 0.2, -0.35]} />
+        <WindTurbine position={[-1.43, 0.21, -1.8]} />
+        <WindTurbine position={[1.48, 0.21, -1.22]} />
+        <ForegroundCampusEmblem />
       </SatelliteIslet>
 
       {/* Satellite Islet 5: Beach Umbrellas & Pastel Towels Islet */}

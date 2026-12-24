@@ -26,3 +26,4 @@
 ## 4. 校園裝置參考
 - 北市大標誌銘板使用使用者提供的標誌圖片，原檔保留於 `public/branding/utaipei-campus-mark.png`。銘板是島上的導覽裝置，頁首盾形校徽維持原素材。
 - 金色郵筒依使用者照片建模，以 Three.js 幾何與郵徽呈現。照片只用作建模參考。
+- 前景小島銘牌使用使用者提供的圓形校徽與校名圖片，原檔保留於 `public/branding/utaipei-foreground-emblem.png`。

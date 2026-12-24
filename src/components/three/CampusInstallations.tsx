@@ -5,6 +5,35 @@ import * as THREE from 'three';
 const MARK_URL = import.meta.env.BASE_URL + 'branding/utaipei-campus-mark.png';
 const GOLD = '#ce9f43';
 
+function ForegroundEmblemFace() {
+  const map = useTexture(import.meta.env.BASE_URL + 'branding/utaipei-foreground-emblem.png');
+  map.colorSpace = THREE.SRGBColorSpace;
+  return <mesh name="foreground-campus-emblem-face" position={[0, 0, .146]}>
+    <planeGeometry args={[3.75, 3.87]} />
+    <meshBasicMaterial map={map} toneMapped={false} />
+  </mesh>;
+}
+
+export function ForegroundCampusEmblem() {
+  return <group position={[0, .21, .75]} rotation={[0, -.11, 0]}>
+    <mesh position={[0, .085, 0]} castShadow receiveShadow>
+      <boxGeometry args={[4.18, .17, 1.55]} />
+      <meshStandardMaterial color="#e3dbc7" roughness={.84} />
+    </mesh>
+    <mesh position={[0, .25, .21]} castShadow>
+      <boxGeometry args={[3.64, .18, 1.03]} />
+      <meshStandardMaterial color="#003B8E" roughness={.6} />
+    </mesh>
+    <group position={[0, 2.18, -.34]} rotation={[-.30, 0, 0]}>
+      <mesh castShadow>
+        <boxGeometry args={[4, 4.12, .29]} />
+        <meshStandardMaterial color="#003B8E" roughness={.48} />
+      </mesh>
+      <Suspense fallback={null}><ForegroundEmblemFace /></Suspense>
+    </group>
+  </group>;
+}
+
 function CampusMarkFace() {
   const map = useTexture(MARK_URL);
   map.colorSpace = THREE.SRGBColorSpace;

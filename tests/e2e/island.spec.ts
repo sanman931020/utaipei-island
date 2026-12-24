@@ -13,7 +13,10 @@ test('stage sculpture stays on its pedestal and the illustrated 2D map opens ven
   await expect.poll(async () => (await sample()).citizens.total).toBe(34);
   const first = await sample();
   expect(first.citizens.walking).toBeGreaterThan(10);
-  expect(first.installations).toEqual(['campus-logo-installation', 'golden-mailbox-installation']);
+  await expect.poll(async () => (await sample()).installations).toEqual([
+    'campus-logo-installation', 'golden-mailbox-installation', 'foreground-campus-emblem-face',
+  ]);
+  await page.screenshot({ path: `${artifactDir}/foreground-emblem.png` });
   await expect.poll(async () => (await sample()).sculptureRotation).toBeGreaterThan(first.sculptureRotation + .15);
   const later = await sample();
   expect(later.sculpturePosition).toEqual(first.sculpturePosition);
@@ -34,10 +37,11 @@ test('stage sculpture stays on its pedestal and the illustrated 2D map opens ven
     await page.getByRole('button', { name: /返回導覽清單/ }).click();
   }
   await page.getByRole('button', { name: '2D', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '2D 校園導覽圖' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '2D AI島導覽圖' })).toBeVisible();
   await expect(page.locator('canvas[aria-hidden="true"]')).toBeVisible();
   const map = page.getByLabel('雙校區主題地圖');
   await expect(map.getByRole('button')).toHaveCount(10);
+  await expect(map.getByRole('img', { name: '前景小島的北市大圓形校徽' })).toBeVisible();
   await page.screenshot({ path: `${artifactDir}/map-2d.png` });
   await page.getByRole('button', { name: '天母群島', exact: true }).click();
   await expect(page.getByLabel('校園地標清單').getByRole('button')).toHaveCount(3);
@@ -50,7 +54,7 @@ test('stage sculpture stays on its pedestal and the illustrated 2D map opens ven
   await page.setViewportSize({ width: 390, height: 844 });
   await detail.getByRole('button', { name: /收合側邊欄/ }).click();
   await expect(map).toBeVisible();
-  const heading = await page.getByRole('heading', { name: '2D 校園導覽圖' }).boundingBox();
+  const heading = await page.getByRole('heading', { name: '2D AI島導覽圖' }).boundingBox();
   const header = await page.locator('main > header').boundingBox();
   expect(heading!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 12);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);

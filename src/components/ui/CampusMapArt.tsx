@@ -3,13 +3,14 @@ import type { LandmarkConfig } from '@/types/campus';
 
 export const MAP_WIDTH = 872;
 export const MAP_HEIGHT = 512;
+export const EMBLEM_ISLET = [8, 16.5] as const;
 
 export function mapPoint(x: number, z: number): [number, number] {
   return [436 + x * 16, 188 + z * 16];
 }
 
 const SHORE: [number, number, number][] = [
-  [-24.5, 7.7, 2], [-25.5, -10, 2.3], [-21, 15.4, 2.6], [5.8, 16.5, 3],
+  [-24.5, 7.7, 2], [-25.5, -10, 2.3], [-21, 15.4, 2.6], [...EMBLEM_ISLET, 3],
   [23, 11.8, 2.9], [-13.8, -9.9, 1.4], [6, -9.5, 1.6],
 ];
 

@@ -35,7 +35,7 @@ export function SceneInspection() {
     });
     const sculpture = scene.getObjectByName('zone-06-stage-sculpture');
     const sculpturePosition = sculpture?.getWorldPosition(new THREE.Vector3()).toArray();
-    const installations = ['campus-logo-installation', 'golden-mailbox-installation']
+    const installations = ['campus-logo-installation', 'golden-mailbox-installation', 'foreground-campus-emblem-face']
       .filter(name => scene.getObjectByName(name));
 
     const target = (controls as unknown as { target?: THREE.Vector3 })?.target;

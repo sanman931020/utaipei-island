@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { useIslandStore } from '@/store/useIslandStore';
 import type { LandmarkConfig, SpatialLayout } from '@/types/campus';
-import { CampusMapArt, MAP_HEIGHT, MAP_WIDTH, mapPoint } from './CampusMapArt';
+import { CampusMapArt, EMBLEM_ISLET, MAP_HEIGHT, MAP_WIDTH, mapPoint } from './CampusMapArt';
 
 const LANDMARK_ART = {
   'hex-academic-gate': { icon: Landmark, name: '博愛核心' },
@@ -37,6 +37,7 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
   const collected = useIslandStore(s => s.collectedStamps);
   const sidebar = useIslandStore(s => s.showIndexSidebar && !s.stageMode);
   const list = spatial.landmarks.filter(l => activeCampus === 'overview' || l.campus === activeCampus);
+  const [emblemX, emblemY] = mapPoint(...EMBLEM_ISLET);
 
   const openLandmark = (landmark: LandmarkConfig) => {
     selectLandmark(landmark.id);
@@ -49,7 +50,7 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
           <div>
             <h2 id="campus-map-title" className="flex items-center gap-2 text-2xl font-black tracking-tight sm:text-3xl">
               <Compass size={24} aria-hidden="true" className="text-[#003B8E]" />
-              2D 校園導覽圖
+              2D AI島導覽圖
             </h2>
             <p className="mt-1 text-xs font-medium text-[#526576] sm:text-sm">點選地標，查看主題資訊與收集印章。</p>
           </div>
@@ -64,6 +65,12 @@ export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
 
         <div className="relative isolate overflow-hidden rounded-[1.45rem] border border-[#90b6ab] bg-[#a6d8d3] shadow-lg" style={{ aspectRatio: MAP_WIDTH / MAP_HEIGHT }} aria-label="雙校區主題地圖">
           <CampusMapArt landmarks={spatial.landmarks} campus={activeCampus} />
+          <img
+            src={import.meta.env.BASE_URL + 'branding/utaipei-foreground-emblem.png'}
+            alt="前景小島的北市大圓形校徽"
+            className="pointer-events-none absolute w-5 -translate-x-1/2 -translate-y-1/2 rounded border border-[#003B8E] bg-white p-px shadow-sm sm:w-9"
+            style={{ left: emblemX / MAP_WIDTH * 100 + '%', top: emblemY / MAP_HEIGHT * 100 + '%' }}
+          />
           <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-2 sm:flex" aria-label="地圖圖例">
             <span className="rounded-full bg-[#fff7e6] px-2.5 py-1 text-[11px] font-bold text-[#85462d]">博愛 · 紅磚與人文</span>
             <span className="rounded-full bg-[#f3f7d9] px-2.5 py-1 text-[11px] font-bold text-[#335c45]">天母 · 運動與社團</span>
