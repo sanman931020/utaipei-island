@@ -4,8 +4,10 @@ import * as THREE from 'three';
 import type { CollaborationLink, LandmarkConfig } from '@/types/campus';
 import { useIslandStore } from '@/store/useIslandStore';
 import { coastalPiers, COASTAL_PIER_WIDTH } from '../coastalPiers';
+import { GroundAccentLighting } from './GroundAccentLighting';
 
 function CoastalPier({ pier }: { pier: (typeof coastalPiers)[number] }) {
+  const fixtures = useMemo<[number, number][]>(() => [[-1.04, pier.length * .12], [1.04, pier.length * .12]], [pier.length]);
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
@@ -48,6 +50,9 @@ function CoastalPier({ pier }: { pier: (typeof coastalPiers)[number] }) {
         <planeGeometry args={[COASTAL_PIER_WIDTH, pier.length]} />
         <meshStandardMaterial map={texture} roughness={.9} />
       </mesh>
+      <group position={[0, .084, 0]}>
+        <GroundAccentLighting name={`coastal-pier-lighting-${pier.label}`} fixtures={fixtures} footprint={[COASTAL_PIER_WIDTH, pier.length]} spread={1.85} />
+      </group>
       {[-.95, .95].map(x => [-pier.length * .35, 0, pier.length * .35].map(z => (
         <mesh key={`${x}-${z}`} position={[x, -.42, z]} castShadow>
           <cylinderGeometry args={[.1, .12, 1, 6]} />

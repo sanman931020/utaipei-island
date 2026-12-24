@@ -26,11 +26,15 @@ export function SceneInspection() {
     const radius = sampleBayClearanceRadius(Math.atan2(camera.position.z, camera.position.x));
     let trees = 0;
     const coastalPiers: { x: number; label: string }[] = [];
+    const accentLighting: Record<string, number> = {};
     const citizens = { total: 0, walking: 0, counseling: [] as number[][] };
     scene.traverse(o => {
       if (o instanceof THREE.InstancedMesh && o.name === 'forest-crowns') trees += o.count;
       if (typeof o.userData.coastalPierLabel === 'string') {
         coastalPiers.push({ x: o.getWorldPosition(new THREE.Vector3()).x, label: o.userData.coastalPierLabel });
+      }
+      if (o instanceof THREE.Mesh && o.name.endsWith('-wash') && o.material instanceof THREE.ShaderMaterial) {
+        accentLighting[o.name] = o.material.uniforms.uLevel.value;
       }
       if (o.name !== 'campus-citizen') return;
       citizens.total++;
@@ -53,7 +57,7 @@ export function SceneInspection() {
       bayNorm: Math.hypot(camera.position.x, camera.position.z) / radius,
       tweening: gsap.isTweening(camera.position) || Boolean(target && gsap.isTweening(target)),
       trees, citizens, sculpturePosition, sculptureRotation: sculpture?.parent?.rotation.y, installations, emblemProjection, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
-      coastalPierLabels: coastalPiers.sort((a, b) => a.x - b.x).map(pier => pier.label),
+      coastalPierLabels: coastalPiers.sort((a, b) => a.x - b.x).map(pier => pier.label), accentLighting,
       background: scene.background instanceof THREE.Color ? scene.background.getHexString() : null,
     });
   }, 2);

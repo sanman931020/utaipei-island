@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useIslandStore } from '@/store/useIslandStore';
 import { ForegroundCampusEmblem } from './CampusInstallations';
+import { GroundAccentLighting } from './GroundAccentLighting';
 
 function hash2(x: number, z: number): number {
   const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
@@ -578,6 +579,8 @@ const SATELLITE_CAP_DEPTH = .14;
 const SATELLITE_CAP_RADIUS_RATIO = .92;
 const SATELLITE_SIDES = 12;
 const EMBLEM_ISLET_RADIUS = 3.3;
+const EMBLEM_PROJECTION_RADIUS = EMBLEM_ISLET_RADIUS * SATELLITE_CAP_RADIUS_RATIO * Math.cos(Math.PI / SATELLITE_SIDES) - .015;
+const EMBLEM_LIGHTS: [number, number][] = [[0, 2.8], [-2.42, -1.39], [2.42, -1.39]];
 
 function SatelliteIslet({
   position,
@@ -671,8 +674,11 @@ export function TaipeiBasinBackdrop() {
         <WindTurbine position={[1.48, 0.21, -1.22]} />
         <ForegroundCampusEmblem
           surfaceY={SATELLITE_SURFACE_Y}
-          radius={EMBLEM_ISLET_RADIUS * SATELLITE_CAP_RADIUS_RATIO * Math.cos(Math.PI / SATELLITE_SIDES) - .015}
+          radius={EMBLEM_PROJECTION_RADIUS}
         />
+        <group position={[0, SATELLITE_SURFACE_Y, 0]}>
+          <GroundAccentLighting name="campus-emblem-lighting" fixtures={EMBLEM_LIGHTS} footprint={EMBLEM_PROJECTION_RADIUS} spread={3.75} />
+        </group>
       </SatelliteIslet>
 
       {/* Satellite Islet 5: Beach Umbrellas & Pastel Towels Islet */}

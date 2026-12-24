@@ -20,6 +20,7 @@ test('stage sculpture stays on its pedestal and the illustrated 2D map opens ven
   expect(emblemProjection.height).toBeCloseTo(.216, 3);
   expect(emblemProjection.upward).toBeCloseTo(1);
   expect((await sample()).coastalPierLabels).toEqual(['誠信', '求實', '博學', '創新']);
+  expect(Object.values((await sample()).accentLighting)).toEqual([0, 0, 0, 0, 0]);
   await page.screenshot({ path: `${artifactDir}/foreground-emblem.png` });
   await expect.poll(async () => (await sample()).sculptureRotation).toBeGreaterThan(first.sculptureRotation + .15);
   const later = await sample();
@@ -122,18 +123,26 @@ test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
   await page.getByRole('button', { name: '關閉校安視窗' }).click();
 
   // 7. Sunset and night remain available without the removed scene control row.
+  await page.getByRole('button', { name: '↗ 全景' }).click();
   const canvas = page.locator('canvas');
-  const beforeDusk = JSON.parse((await canvas.getAttribute('data-scene-inspection'))!).background;
+  const inspectLighting = async () => JSON.parse((await canvas.getAttribute('data-scene-inspection'))!);
+  const beforeDusk = (await inspectLighting()).background;
   await page.getByTitle('黃昏', { exact: true }).click();
   await page.waitForTimeout(1800);
   const midway = JSON.parse((await canvas.getAttribute('data-scene-inspection'))!).background;
   expect(midway).not.toBe(beforeDusk);
   expect(midway).not.toBe('f0ccb3');
   await page.waitForTimeout(10200);
+  const duskLevels = Object.values<number>((await inspectLighting()).accentLighting);
+  expect(duskLevels).toHaveLength(5);
+  expect(Math.min(...duskLevels)).toBeGreaterThan(.5);
   await page.screenshot({ path: `${artifactDir}/34_sunset.png` });
 
   await page.getByTitle('夜景', { exact: true }).click();
   await page.waitForTimeout(12000);
+  const nightLevels = Object.values<number>((await inspectLighting()).accentLighting);
+  expect(nightLevels).toHaveLength(5);
+  expect(Math.min(...nightLevels)).toBeGreaterThan(Math.max(...duskLevels));
   await page.screenshot({ path: `${artifactDir}/35_night.png` });
   await page.getByRole('button', { name: '2D', exact: true }).click();
   await expect(page.locator('canvas:not([aria-hidden])')).toHaveCount(0);

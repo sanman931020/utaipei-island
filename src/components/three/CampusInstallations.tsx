@@ -23,6 +23,7 @@ function ForegroundEmblemProjection({ surfaceY, radius }: { surfaceY: number; ra
     name="foreground-campus-emblem-face"
     position={[0, surfaceY + .006, 0]}
     rotation={[-Math.PI / 2, 0, -.11]}
+    renderOrder={1}
   >
     <primitive object={geometry} attach="geometry" />
     <meshBasicMaterial map={map} toneMapped={false} transparent depthWrite={false} blending={THREE.MultiplyBlending} />
