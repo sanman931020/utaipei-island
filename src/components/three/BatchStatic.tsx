@@ -31,6 +31,7 @@ export function BatchStatic({ children, revision }: { children: ReactNode; revis
     for (const b of batches.values()) {
       const geometry = mergeGeometries(b.geometries); b.geometries.forEach(g => g.dispose());
       const mesh = new THREE.Mesh(geometry, b.material);
+      mesh.userData.renderBatch = true;
       mesh.castShadow = b.cast; mesh.receiveShadow = b.receive;
       merged.push(mesh); root.add(mesh);
     }

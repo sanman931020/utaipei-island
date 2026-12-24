@@ -2,6 +2,62 @@ import { expect, test } from '@playwright/test';
 
 const artifactDir = 'test-results/visual';
 
+test('stage sculpture stays on its pedestal and the illustrated 2D map opens venue details', async ({ page }) => {
+  test.setTimeout(75000);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('./?scene-inspect', { waitUntil: 'domcontentloaded' });
+  const canvas = page.locator('canvas:not([aria-hidden])');
+  await expect(canvas).toHaveAttribute('data-scene-inspection', /citizens/, { timeout: 25000 });
+  const sample = async () => JSON.parse((await canvas.getAttribute('data-scene-inspection'))!);
+  await expect.poll(async () => (await sample()).citizens.total).toBe(34);
+  const first = await sample();
+  expect(first.citizens.walking).toBeGreaterThan(10);
+  expect(first.installations).toEqual(['campus-logo-installation', 'golden-mailbox-installation']);
+  await expect.poll(async () => (await sample()).sculptureRotation).toBeGreaterThan(first.sculptureRotation + .15);
+  const later = await sample();
+  expect(later.sculpturePosition).toEqual(first.sculpturePosition);
+  expect(later.citizens.counseling).toHaveLength(3);
+  expect(later.citizens.counseling).not.toEqual(first.citizens.counseling);
+  for (const [name, file, targetX] of [
+    [/博愛核心．教務選課/, 'campus-mark', -4.95],
+    [/微光學輔 × 中正藝文/, 'zone-06-stage', -9.9],
+    [/雙校區交通快線樞紐/, 'golden-mailbox', 4.95],
+  ] as const) {
+    const index = page.getByRole('complementary', { name: '新生導覽索引清單' });
+    await index.getByRole('button', { name }).click();
+    await expect.poll(async () => {
+      const state = await sample();
+      return !state.tweening && Math.abs(state.target[0] - targetX) < .1;
+    }).toBe(true);
+    await page.screenshot({ path: `${artifactDir}/${file}.png` });
+    await page.getByRole('button', { name: /返回導覽清單/ }).click();
+  }
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '2D 校園導覽圖' })).toBeVisible();
+  await expect(page.locator('canvas[aria-hidden="true"]')).toBeVisible();
+  const map = page.getByLabel('雙校區主題地圖');
+  await expect(map.getByRole('button')).toHaveCount(10);
+  await page.screenshot({ path: `${artifactDir}/map-2d.png` });
+  await page.getByRole('button', { name: '天母群島', exact: true }).click();
+  await expect(page.getByLabel('校園地標清單').getByRole('button')).toHaveCount(3);
+  await map.getByRole('button', { name: /08 天母運動/ }).click();
+  const detail = page.getByRole('complementary', { name: '主題區詳細資訊' });
+  await expect(detail).toBeVisible();
+  await expect(detail.getByText('本區整合細項', { exact: false })).toBeVisible();
+  await detail.getByRole('button', { name: /領取地標印章/ }).click();
+  await expect(detail.getByText(/已收集印章/)).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await detail.getByRole('button', { name: /收合側邊欄/ }).click();
+  await expect(map).toBeVisible();
+  const heading = await page.getByRole('heading', { name: '2D 校園導覽圖' }).boundingBox();
+  const header = await page.locator('main > header').boundingBox();
+  expect(heading!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 12);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.screenshot({ path: `${artifactDir}/map-2d-mobile.png` });
+  expect(errors).toEqual([]);
+});
+
 test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
   test.setTimeout(90000);
   const pageErrors: string[] = [];
@@ -72,7 +128,7 @@ test('UTAIPEI ISLAND unified HEART-parity diorama flow', async ({ page }) => {
   await page.waitForTimeout(12000);
   await page.screenshot({ path: `${artifactDir}/35_night.png` });
   await page.getByRole('button', { name: '2D', exact: true }).click();
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('canvas:not([aria-hidden])')).toHaveCount(0);
   await page.getByRole('button', { name: '3D', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible();
   await page.waitForTimeout(1000);

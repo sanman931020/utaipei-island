@@ -21,3 +21,8 @@
 |---|---|---|---|
 | Noto Sans TC & Inter | Google Fonts | SIL Open Font License 1.1 | 透過官方 Google Fonts CDN 載入 |
 | 臺北市立大學校歌＿柔和校正版.mp3 | 使用者於 2026-12-06 提供的本機音檔 | 使用者指定加入網站；未另附授權條款，不宣告為本專案 MIT 原創 | 原樣複製至 `public/audio/utaipei-school-song-soft.mp3`，20% 音量循環播放 |
+
+
+## 4. 校園裝置參考
+- 北市大標誌銘板使用使用者提供的標誌圖片，原檔保留於 `public/branding/utaipei-campus-mark.png`。銘板是島上的導覽裝置，頁首盾形校徽維持原素材。
+- 金色郵筒依使用者照片建模，以 Three.js 幾何與郵徽呈現。照片只用作建模參考。

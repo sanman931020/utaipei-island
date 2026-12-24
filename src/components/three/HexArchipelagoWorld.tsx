@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { CollaborationLink, LandmarkConfig } from '@/types/campus';
@@ -165,24 +165,45 @@ export function ArchipelagoConnections({
   const trainRef = useRef<THREE.Group>(null);
   const train2Ref = useRef<THREE.Group>(null);
 
-  // Sweeping Elevated Cross-Island Viaduct soaring cleanly above multi-elevation terraces
-  const viaductCurve = useMemo(() => {
-    return new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-23.5, 4.1, 0.2),
-      new THREE.Vector3(-12.5, 4.35, -0.6),
-      new THREE.Vector3(-2.0, 4.45, 0.6),
-      new THREE.Vector3(7.5, 4.35, 0.2),
-      new THREE.Vector3(21.5, 4.1, -1.2),
+  const { deckGeometry, rails, tracks, piers } = useMemo(() => {
+    const center = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-24.2, 5.45, .75),
+      new THREE.Vector3(-12.5, 5.45, -.6),
+      new THREE.Vector3(-2, 5.45, .6),
+      new THREE.Vector3(7.5, 5.45, .2),
+      new THREE.Vector3(22.6, 5.45, -1.2),
     ]);
+    const tangent = new THREE.Vector3();
+    const offsetPoint = (t: number, offset: number, height = 0) => {
+      const point = center.getPointAt(t);
+      center.getTangentAt(t, tangent);
+      return point.add(new THREE.Vector3(-tangent.z * offset, height, tangent.x * offset));
+    };
+    const curve = (offset: number, height = 0) => new THREE.CatmullRomCurve3(
+      Array.from({ length: 49 }, (_, i) => offsetPoint(i / 48, offset, height)),
+    );
+
+    const outline = new THREE.Shape();
+    const left = Array.from({ length: 49 }, (_, i) => offsetPoint(i / 48, 1.20));
+    const right = Array.from({ length: 49 }, (_, i) => offsetPoint(1 - i / 48, -1.20));
+    [...left, ...right].forEach((p, i) => i === 0 ? outline.moveTo(p.x, -p.z) : outline.lineTo(p.x, -p.z));
+    outline.closePath();
+    const geometry = new THREE.ExtrudeGeometry(outline, { depth: .28, bevelEnabled: false });
+    geometry.rotateX(-Math.PI / 2).translate(0, 5.17, 0);
+    return {
+      deckGeometry: geometry,
+      tracks: [-.55, .55].map(offset => curve(offset)),
+      rails: [-.79, -.31, .31, .79].map(offset => new THREE.TubeGeometry(curve(offset, .027), 64, .025, 5, false)),
+      piers: [0.04, .22, .38, .54, .72, .88, .96].map(t => ({
+        center: offsetPoint(t, 0),
+        lamp: offsetPoint(t, 1.05),
+      })),
+    };
   }, []);
-
-  const viaductDeckGeo = useMemo(() => {
-    return new THREE.TubeGeometry(viaductCurve, 56, 0.48, 8, false);
-  }, [viaductCurve]);
-
-  const viaductPiers = useMemo(() => {
-    return [0.06, 0.22, 0.38, 0.54, 0.72, 0.88].map((u) => viaductCurve.getPointAt(u));
-  }, [viaductCurve]);
+  useEffect(() => () => {
+    deckGeometry.dispose();
+    rails.forEach(rail => rail.dispose());
+  }, [deckGeometry, rails]);
 
   // Collaboration Arcs from knowledge-base.json
   const collabArcs = useMemo(() => {
@@ -195,13 +216,13 @@ export function ArchipelagoConnections({
         const dist = Math.hypot(b[0] - a[0], b[2] - a[2]);
         const mid = new THREE.Vector3(
           (a[0] + b[0]) / 2,
-          4.8 + Math.min(4.2, dist * 0.16),
+          Math.max(a[1], b[1]) + 5.5 + Math.min(3.0, dist * .1),
           (a[2] + b[2]) / 2
         );
         const curve = new THREE.QuadraticBezierCurve3(
-          new THREE.Vector3(a[0], 2.8, a[2]),
+          new THREE.Vector3(a[0], a[1] + 4.7, a[2]),
           mid,
-          new THREE.Vector3(b[0], 2.8, b[2])
+          new THREE.Vector3(b[0], b[1] + 4.7, b[2])
         );
         return {
           id: col.id,
@@ -213,59 +234,56 @@ export function ArchipelagoConnections({
   }, [landmarks, collaborations]);
 
   const progressRef = useRef(0);
+  const trainPosition = useRef(new THREE.Vector3());
+  const trainTangent = useRef(new THREE.Vector3());
   useFrame((_, delta) => {
-    if (isPaused) return;
-    progressRef.current = (progressRef.current + delta * 0.065) % 1;
-    const t1 = progressRef.current;
-    const t2 = (progressRef.current + 0.5) % 1;
-
-    if (trainRef.current) {
-      const pt = viaductCurve.getPointAt(t1);
-      const tan = viaductCurve.getTangentAt(t1);
-      trainRef.current.position.set(pt.x, pt.y + 0.58, pt.z);
-      trainRef.current.lookAt(pt.x + tan.x, pt.y + 0.58 + tan.y, pt.z + tan.z);
-    }
-    if (train2Ref.current) {
-      const pt = viaductCurve.getPointAt(1 - t2);
-      const tan = viaductCurve.getTangentAt(1 - t2);
-      train2Ref.current.position.set(pt.x, pt.y + 0.58, pt.z);
-      train2Ref.current.lookAt(pt.x - tan.x, pt.y + 0.58 - tan.y, pt.z - tan.z);
-    }
+    if (!isPaused) progressRef.current += Math.min(delta, .1) * .032;
+    const phase = (1 - Math.cos(progressRef.current * Math.PI * 2)) / 2;
+    [trainRef.current, train2Ref.current].forEach((train, index) => {
+      if (!train) return;
+      const along = .04 + .92 * (index === 0 ? phase : 1 - phase);
+      tracks[index].getPointAt(along, trainPosition.current);
+      tracks[index].getTangentAt(along, trainTangent.current);
+      train.position.copy(trainPosition.current);
+      train.position.y += .33;
+      train.rotation.y = Math.atan2(trainTangent.current.x, trainTangent.current.z);
+    });
   });
 
   return (
     <group>
       {/* The overview viaduct yields to the selected miniature for an unobstructed close-up. */}
       <group visible={!closeup}>
-        <mesh geometry={viaductDeckGeo} castShadow receiveShadow>
-          <meshStandardMaterial transparent={closeup} opacity={closeup ? .16 : 1} depthWrite={!closeup} color="#f2eee5" roughness={0.65} />
+        <mesh geometry={deckGeometry} castShadow receiveShadow>
+          <meshStandardMaterial color="#f2eee5" roughness={.65} />
         </mesh>
-        {viaductPiers.map((p, idx) => (
-          <group key={idx} position={[p.x, (p.y - 0.35) * 0.5, p.z]}>
-            <mesh castShadow>
-              <cylinderGeometry args={[0.24, 0.32, p.y - 0.12, 8]} />
-              <meshStandardMaterial transparent={closeup} opacity={closeup ? .16 : 1} depthWrite={!closeup} color="#d7d0c3" roughness={0.82} />
+        {rails.map((geometry, index) => <mesh key={index} geometry={geometry}>
+          <meshStandardMaterial color="#7b858b" roughness={.45} metalness={.35} />
+        </mesh>)}
+        <group name="viaduct-walking-obstacles">
+          {piers.map(({ center: p }, index) => <group key={index} position={[p.x, 0, p.z]}>
+            <mesh position={[0, 2.36, 0]} castShadow>
+              <cylinderGeometry args={[.26, .33, 5.64, 8]} />
+              <meshStandardMaterial color="#d7d0c3" roughness={.82} />
             </mesh>
-          </group>
-        ))}
+            <mesh position={[0, 5.04, 0]} castShadow>
+              <boxGeometry args={[.53, .26, 2.10]} />
+              <meshStandardMaterial color="#d7d0c3" roughness={.82} />
+            </mesh>
+          </group>)}
+        </group>
 
-        {/* Warm Glowing Deck Lanterns along the Elevated Viaduct */}
-        {viaductPiers.map((p, idx) => (
-          <group key={`vl-${idx}`} position={[p.x, p.y + 0.45, p.z + 0.52]}>
-            <mesh position={[0, 0.32, 0]}>
-              <cylinderGeometry args={[0.03, 0.04, 0.65, 6]} />
-              <meshStandardMaterial transparent={closeup} opacity={closeup ? .16 : 1} depthWrite={!closeup} color="#3b4c5c" />
-            </mesh>
-            <mesh position={[0, 0.68, 0]}>
-              <sphereGeometry args={[0.13, 8, 8]} />
-              <meshStandardMaterial
-                color={lit ? '#fff3b0' : '#ffffff'}
-                emissive={lit ? '#ffae33' : '#fde68a'}
-                emissiveIntensity={lit ? 2.5 : 0.4}
-              />
-            </mesh>
-          </group>
-        ))}
+        {piers.map(({ lamp }, index) => <group key={index} position={lamp}>
+          <mesh position={[0, .32, 0]}>
+            <cylinderGeometry args={[.03, .04, .65, 6]} />
+            <meshStandardMaterial color="#3b4c5c" />
+          </mesh>
+          <mesh position={[0, .68, 0]}>
+            <sphereGeometry args={[.13, 8, 8]} />
+            <meshStandardMaterial color={lit ? '#fff3b0' : '#ffffff'} emissive="#ffae33"
+              emissiveIntensity={lit ? 2.5 : .4} />
+          </mesh>
+        </group>)}
 
         {/* Express Campus Train 1 */}
         <group userData={{ moving: true }} ref={trainRef}>

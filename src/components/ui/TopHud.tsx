@@ -149,6 +149,7 @@ export function TopHud({ totalLandmarks }: { totalLandmarks: number }) {
               onClick={() => setViewMode(viewMode === '3d' ? '2d' : '3d')}
               className="flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold text-[#172836] hover:bg-[#173F59]/10"
               title={viewMode === '3d' ? '切換至 2D 模式' : '切換至 3D 模式'}
+              aria-label={viewMode === '3d' ? '2D' : '3D'}
             >
               {viewMode === '3d' ? <Map className="h-3.5 w-3.5" /> : <Globe className="h-3.5 w-3.5" />}
               <span className="hidden sm:inline">{viewMode === '3d' ? '2D' : '3D'}</span>
@@ -226,7 +227,7 @@ export function BottomHintBar() {
       <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#173F59]/15 bg-[#faf8f4]/92 px-4 py-1.5 text-xs font-semibold text-[#172836] shadow-md backdrop-blur-md">
         <Compass className="h-3.5 w-3.5 text-[#003B8E]" />
         <span>
-          點擊任一整合主題島展開區內多個細項按鈕 · 拖曳旋轉高地起伏群島與 34 位多元校園小人
+          點擊主題島查看導覽細項，拖曳旋轉校園群島
         </span>
       </div>
     </div>

@@ -22,12 +22,13 @@ export function MaquetteDetails({ style, lit }: { style: string; lit: boolean })
     const pole = (p: V3, h: number, r = .025, c = steel) => add(new THREE.CylinderGeometry(r, r, h, 6), p, c);
     const line = (pts: V3[], c: string, radius = .025, glow = false) => add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), Math.max(8, pts.length * 2), radius, 4, false), [0, 0, 0], c, glow);
     const person = (x: number, y: number, z: number, c: string, seated = false) => {
-      ball([x, y + .51, z], .13, '#e5b38f'); ball([x, y + .58, z - .02], .125, '#463b38');
+      ball([x, y + .51, z], .13, '#e5b38f'); ball([x, y + .58, z + (seated ? .035 : -.02)], .125, '#463b38');
       box([x, y + .28, z], [.22, .3, .16], c);
-      for (const dx of [-.065, .065]) box([x + dx, y + .09, z + (seated ? .13 : 0)], [.07, seated ? .1 : .2, seated ? .3 : .09], steel);
+      for (const dx of [-.065, .065]) box([x + dx, y + .09, z - (seated ? .13 : 0)], [.07, seated ? .1 : .2, seated ? .3 : .09], steel);
     };
     const bench = (x: number, z: number) => {
-      box([x, .29, z], [.95, .09, .32], wood); box([x, .53, z + .14], [.95, .3, .06], wood);
+      box([x, .29, z], [.95, .09, .32], wood);
+      for (const y of [.49, .60]) box([x, y, z + .14], [.95, .085, .065], wood);
       for (const dx of [-.35, .35]) box([x + dx, .14, z], [.06, .28, .26], steel);
     };
 
@@ -131,14 +132,25 @@ export function MaquetteDetails({ style, lit }: { style: string; lit: boolean })
     }
     if (style === 'hex-counseling') {
       for (let row = 0; row < 3; row++) {
-        const z = .25 + row * .65; bench(2.25, z);
-        person(2, .33, z - .03, blue, true); person(2.5, .33, z - .03, '#ca7657', true);
+        const z = .36 + row * .72; bench(2.22, z);
+        person(1.99, .20, z - .035, blue, true);
+        person(2.45, .20, z - .035, '#ca7657', true);
       }
       const pts: V3[] = [];
       for (let i = 0; i <= 20; i++) { const t = i / 20; const p: V3 = [-3.2 + t * 6.4, 2.8 - Math.sin(t * Math.PI) * .75, 2.8]; pts.push(p); if (i % 2 === 0) ball(p, .065, '#ffe2a1', lit); }
       line(pts, steel, .014);
       for (const x of [-3.2, 3.2]) pole([x, 1.4, 2.8], 2.8);
-      person(-.7, .42, 1.9, '#faf3df'); box([-.5, .75, 1.75], [.32, .12, .5], wood);
+      // Stage access, paved cinema aisle and a compact projector on a fixed stand.
+      for (let step = 0; step < 3; step++) {
+        const height = (step + 1) * .125;
+        box([-.65, height / 2, 3.61 - step * .16], [.68, height, .18], '#c5a785');
+      }
+      for (let i = 0; i < 7; i++) {
+        box([1.46, .005, .30 + i * .39], [.37, .025, .36], i % 2 ? '#dbccb8' : '#e3d6c2');
+      }
+      pole([2.13, .35, 2.17], .7, .045);
+      box([2.13, .73, 2.17], [.32, .13, .21], steel);
+      ball([2.13, .73, 2.04], .051, '#ffdf9e', lit);
     }
     if (style === 'hex-clubs-fair') {
       const pts: V3[] = [];

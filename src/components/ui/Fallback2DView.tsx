@@ -1,101 +1,118 @@
-import { CheckCircle2, MapPin } from 'lucide-react';
+import {
+  ArrowUpRight, BookOpen, BusFront, Check, Compass, Flag, GraduationCap, Landmark,
+  Mailbox, Map, RadioTower, Shield, Theater, Trophy, Users,
+} from 'lucide-react';
 import { useIslandStore } from '@/store/useIslandStore';
-import type { SpatialLayout } from '@/types/campus';
+import type { LandmarkConfig, SpatialLayout } from '@/types/campus';
+import { CampusMapArt, MAP_HEIGHT, MAP_WIDTH, mapPoint } from './CampusMapArt';
+
+const LANDMARK_ART = {
+  'hex-academic-gate': { icon: Landmark, name: '博愛核心' },
+  'hex-safety-harbor': { icon: Shield, name: '校安守護' },
+  'hex-library': { icon: BookOpen, name: '圖書殿堂' },
+  'hex-gen-ed': { icon: Flag, name: '通識都市' },
+  'hex-teacher-ed': { icon: GraduationCap, name: '百年師培' },
+  'hex-counseling': { icon: Theater, name: '微光藝文' },
+  'hex-transit-hub': { icon: BusFront, name: '快線樞紐' },
+  'hex-clubs-fair': { icon: Users, name: '社團博覽' },
+  'hex-sports-park': { icon: Trophy, name: '天母運動' },
+  'hex-it-security': { icon: RadioTower, name: '計網雲端' },
+};
+
+const filters = [
+  { id: 'overview', title: '全島' },
+  { id: 'boai', title: '博愛群島' },
+  { id: 'tianmu', title: '天母群島' },
+] as const;
+
+function getArt(landmark: LandmarkConfig) {
+  return LANDMARK_ART[landmark.style as keyof typeof LANDMARK_ART] ?? { icon: Map, name: landmark.nameZh };
+}
 
 export function Fallback2DView({ spatial }: { spatial: SpatialLayout }) {
-  const activeCampus = useIslandStore((s) => s.activeCampus);
-  const setActiveCampus = useIslandStore((s) => s.setActiveCampus);
-  const selectedLandmarkId = useIslandStore((s) => s.selectedLandmarkId);
-  const selectLandmark = useIslandStore((s) => s.selectLandmark);
-  const collectedStamps = useIslandStore((s) => s.collectedStamps);
+  const activeCampus = useIslandStore(s => s.activeCampus);
+  const setActiveCampus = useIslandStore(s => s.setActiveCampus);
+  const selected = useIslandStore(s => s.selectedLandmarkId);
+  const selectLandmark = useIslandStore(s => s.selectLandmark);
+  const collected = useIslandStore(s => s.collectedStamps);
+  const sidebar = useIslandStore(s => s.showIndexSidebar && !s.stageMode);
+  const list = spatial.landmarks.filter(l => activeCampus === 'overview' || l.campus === activeCampus);
 
-  const currentCampus = activeCampus === 'tianmu' ? 'tianmu' : 'boai';
-  const island = spatial.islands.find((i) => i.id === currentCampus)!;
-  const landmarks = spatial.landmarks.filter((l) => l.campus === currentCampus);
-
-  // Normalize world coordinates to % within the 2D campus canvas
-  const [cx, , cz] = island.center;
-  const [w, d] = island.size;
+  const openLandmark = (landmark: LandmarkConfig) => {
+    selectLandmark(landmark.id);
+  };
 
   return (
-    <div className="flex h-full w-full flex-col bg-gradient-to-b from-[#173F59] to-[#0f2738] pt-20 pb-6 px-4 sm:px-8 overflow-y-auto">
-      <div className="mx-auto w-full max-w-5xl space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <section aria-labelledby="campus-map-title" className={`h-full overflow-y-auto bg-[#edf2e8] px-3 pb-8 pt-44 text-[#173f59] sm:px-5 lg:pt-36 xl:pt-24 ${sidebar ? 'sm:mr-[360px]' : ''}`}>
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-white">
-              2D 輕量校園導覽圖 — {island.nameZh}（{island.nameEn}）
+            <h2 id="campus-map-title" className="flex items-center gap-2 text-2xl font-black tracking-tight sm:text-3xl">
+              <Compass size={24} aria-hidden="true" className="text-[#003B8E]" />
+              2D 校園導覽圖
             </h2>
-            <p className="text-xs text-[#B4C2CA]">{island.subtitle} · 點擊地標圖釘即可查看官方資訊與集章</p>
+            <p className="mt-1 text-xs font-medium text-[#526576] sm:text-sm">點選地標，查看主題資訊與收集印章。</p>
           </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveCampus('boai')}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold ${
-                currentCampus === 'boai'
-                  ? 'bg-[#D6B478] text-[#173F59]'
-                  : 'bg-white/10 text-white hover:bg-white/20'
-              }`}
-            >
-              博愛群島 ({spatial.landmarks.filter((l) => l.campus === 'boai').length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveCampus('tianmu')}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold ${
-                currentCampus === 'tianmu'
-                  ? 'bg-[#D6B478] text-[#173F59]'
-                  : 'bg-white/10 text-white hover:bg-white/20'
-              }`}
-            >
-              天母群島 ({spatial.landmarks.filter((l) => l.campus === 'tianmu').length})
-            </button>
+          <div className="flex gap-1 rounded-full bg-white p-1 shadow-sm" role="group" aria-label="校區篩選">
+            {filters.map(({ id, title }) => <button key={id} type="button" aria-pressed={activeCampus === id}
+              onClick={() => { selectLandmark(null); setActiveCampus(id); }}
+              className={`rounded-full px-3 py-1.5 text-xs font-bold ${activeCampus === id ? 'bg-[#003B8E] text-white' : 'hover:bg-[#e7eff6]'}`}>
+              {title}
+            </button>)}
           </div>
         </div>
 
-        {/* Interactive 2D Spatial Map */}
-        <div
-          className="relative w-full aspect-[16/10] rounded-3xl border border-white/20 shadow-2xl overflow-hidden"
-          style={{ backgroundColor: island.palette.ground }}
-        >
-          {/* Decorative center track */}
-          {currentCampus === 'boai' && (
-            <div className="absolute left-[38%] top-[36%] h-[22%] w-[26%] rounded-full border-4 border-[#b85042] bg-[#5e9b64]/90 shadow-inner" />
-          )}
+        <div className="relative isolate aspect-[100/62] overflow-hidden rounded-[1.45rem] border border-[#90b6ab] bg-[#a6d8d3] shadow-lg" aria-label="雙校區主題地圖">
+          <CampusMapArt landmarks={spatial.landmarks} campus={activeCampus} />
+          <div className="pointer-events-none absolute bottom-3 left-3 hidden gap-2 sm:flex" aria-label="地圖圖例">
+            <span className="rounded-full bg-[#fff7e6] px-2.5 py-1 text-[11px] font-bold text-[#85462d]">博愛 · 紅磚與人文</span>
+            <span className="rounded-full bg-[#f3f7d9] px-2.5 py-1 text-[11px] font-bold text-[#335c45]">天母 · 運動與社團</span>
+          </div>
+          {spatial.landmarks.map(landmark => {
+            const { icon: Icon, name } = getArt(landmark);
+            const [x, y] = mapPoint(landmark.position[0], landmark.position[2]);
+            const current = selected === landmark.id;
+            const stamped = collected.includes(landmark.id);
+            const shown = activeCampus === 'overview' || activeCampus === landmark.campus;
+            const accent = landmark.campus === 'boai' ? 'text-[#8c452d]' : 'text-[#275e46]';
+            const ArtIcon = landmark.style === 'hex-transit-hub' ? Mailbox : Icon;
 
-          {landmarks.map((lm) => {
-            const leftPct = ((lm.position[0] - (cx - w / 2)) / w) * 100;
-            const topPct = ((lm.position[2] - (cz - d / 2)) / d) * 100;
-            const isSelected = selectedLandmarkId === lm.id;
-            const isCollected = collectedStamps.includes(lm.id);
+            return <button key={landmark.id} type="button" onClick={() => openLandmark(landmark)}
+              aria-pressed={current} aria-label={landmark.mapIndex + ' ' + landmark.nameZh}
+              title={landmark.nameZh}
+              style={{ left: x / MAP_WIDTH * 100 + '%', top: y / MAP_HEIGHT * 100 + '%' }}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-lg p-1 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-[#003B8E] ${shown ? '' : 'opacity-50 hover:opacity-100'}`}>
+              <span className={`relative grid size-8 place-items-center rounded-xl border shadow-sm sm:size-11 ${current ? 'border-white bg-[#003B8E] text-white' : 'border-white/85 bg-[#fffaf0] ' + accent}`}>
+                {landmark.style === 'hex-academic-gate' ? (
+                  <img className="size-6 object-contain sm:size-8" src={import.meta.env.BASE_URL + 'branding/utaipei-campus-mark.png'} alt="" />
+                ) : <ArtIcon size={20} strokeWidth={1.8} aria-hidden="true" />}
+                {stamped && <Check className="absolute -right-1 -top-1 size-3 rounded-full bg-[#256847] text-white" />}
+              </span>
+              <span className={`mt-1 hidden whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-black md:block ${current ? 'bg-[#003B8E] text-white' : 'bg-[#fffaf0]/95 shadow-sm'}`}>
+                {name}
+              </span>
+              <span className="mt-0.5 text-[9px] font-black md:hidden">{landmark.mapIndex}</span>
+            </button>;
+          })}
+          <span className="pointer-events-none absolute bottom-2 right-3 rounded-full bg-white/80 px-2 py-1 text-[9px] font-semibold text-[#325864] sm:text-[11px]">
+            新生導覽示意圖
+          </span>
+        </div>
 
-            return (
-              <button
-                key={lm.id}
-                type="button"
-                onClick={() => selectLandmark(lm.id)}
-                style={{
-                  left: `${Math.min(92, Math.max(8, leftPct))}%`,
-                  top: `${Math.min(90, Math.max(10, topPct))}%`,
-                }}
-                className={`-translate-x-1/2 -translate-y-1/2 absolute flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-lg transition-all border ${
-                  isSelected
-                    ? 'z-20 bg-[#D6B478] text-[#173F59] border-white scale-110'
-                    : isCollected
-                      ? 'z-10 bg-[#173F59] text-white border-emerald-400 hover:scale-105'
-                      : 'z-10 bg-[#173F59]/90 text-white border-white/30 hover:bg-[#4F8BAA] hover:scale-105'
-                }`}
-              >
-                <MapPin className="h-3.5 w-3.5 text-[#D6B478]" />
-                <span>
-                  {lm.mapIndex}. {lm.nameZh}
-                </span>
-                {isCollected && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
-              </button>
-            );
+        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-2" aria-label="校園地標清單">
+          {list.map(landmark => {
+            const { icon: Icon } = getArt(landmark);
+            const current = selected === landmark.id;
+            return <button type="button" key={landmark.id} onClick={() => openLandmark(landmark)}
+              aria-pressed={current}
+              className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-bold shadow-sm ${current ? 'border-[#003B8E] bg-[#e5edf9]' : 'border-[#d9e2d4] bg-[#fffefa] hover:border-[#003B8E]'}`}>
+              <Icon size={17} aria-hidden="true" className={landmark.campus === 'boai' ? 'text-[#a85d3e]' : 'text-[#418264]'} />
+              <span className="flex-1">{landmark.nameZh}</span>
+              {collected.includes(landmark.id) ? <Check size={14} className="text-[#256847]" /> : <ArrowUpRight size={14} className="text-[#003B8E]" />}
+            </button>;
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

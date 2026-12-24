@@ -7,6 +7,7 @@ import { useIslandStore } from '@/store/useIslandStore';
 import { HEX_RADIUS, HexTilePlinth } from './HexArchipelagoWorld';
 import { MaquetteDetails } from './MaquetteDetails';
 import { BatchStatic } from './BatchStatic';
+import { CampusInstallations } from './CampusInstallations';
 
 function MiniTree({ position, scale = 0.85 }: { position: [number, number, number]; scale?: number }) {
   return (
@@ -110,13 +111,13 @@ function WinStrip({
   );
 }
 
-function SpinningProp({ children, speed = 1.1 }: { children: React.ReactNode; speed?: number }) {
+function SpinningProp({ children, speed = 1.1, position }: { children: React.ReactNode; speed?: number; position?: [number, number, number] }) {
   const isPaused = useIslandStore((s) => s.isPaused);
   const ref = useRef<THREE.Group>(null);
   useFrame((_, delta) => {
     if (!isPaused && ref.current) ref.current.rotation.y += delta * speed;
   });
-  return <group userData={{ moving: true }} ref={ref}>{children}</group>;
+  return <group userData={{ moving: true }} position={position} ref={ref}>{children}</group>;
 }
 
 function BespokeTileDiorama({ style, lit }: { style: string; lit: boolean }) {
@@ -242,8 +243,12 @@ function BespokeTileDiorama({ style, lit }: { style: string; lit: boolean }) {
             <boxGeometry args={[2.1, 2.1, 2.0]} />
             <meshStandardMaterial color="#eef6fa" />
           </mesh>
-          <SpinningProp speed={1.4}>
-            <mesh position={[2.1, 2.65, -1.2]} castShadow>
+          <mesh position={[2.1, 2.17, -1.2]} castShadow>
+            <cylinderGeometry args={[.24, .34, .14, 12]} />
+            <meshStandardMaterial color="#486477" />
+          </mesh>
+          <SpinningProp speed={.55} position={[2.1, 2.48, -1.2]}>
+            <mesh castShadow>
               <boxGeometry args={[0.65, 0.65, 0.65]} />
               <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.55} />
             </mesh>
@@ -333,12 +338,16 @@ function BespokeTileDiorama({ style, lit }: { style: string; lit: boolean }) {
           <WinStrip cols={5} width={4.4} y={0.9} z={0.42} lit={lit} glass="#f6e7d4" />
           <WinStrip cols={5} width={4.4} y={1.8} z={0.42} lit={lit} glass="#f6e7d4" />
           {/* Golden Career Compass Monument */}
-          <group position={[1.9, 0.55, 1.9]}>
+          <group position={[1.9, .55, 1.9]}>
             <mesh position={[0, -0.25, 0]} castShadow>
               <cylinderGeometry args={[0.55, 0.65, 0.55, 10]} />
               <meshStandardMaterial color="#dfd6c5" />
             </mesh>
-            <SpinningProp speed={1.0}>
+            <mesh position={[0, .04, 0]} castShadow>
+              <cylinderGeometry args={[.13, .21, .18, 10]} />
+              <meshStandardMaterial color="#74634d" roughness={.55} />
+            </mesh>
+            <SpinningProp speed={.56}>
               <mesh position={[0, 0.55, 0]} castShadow>
                 <octahedronGeometry args={[0.48, 0]} />
                 <meshStandardMaterial color="#d6b478" metalness={0.45} roughness={0.3} />
@@ -377,14 +386,26 @@ function BespokeTileDiorama({ style, lit }: { style: string; lit: boolean }) {
               <boxGeometry args={[2.15, 1.25, 0.04]} />
               <meshStandardMaterial color="#fffbeb" emissive="#fef3c7" emissiveIntensity={0.45} />
             </mesh>
+            {[-.94, .94].map(x => <mesh key={x} position={[x, .37, -.03]} castShadow>
+              <boxGeometry args={[.1, .74, .15]} />
+              <meshStandardMaterial color="#314955" roughness={.64} />
+            </mesh>)}
           </group>
           {/* Zhong-Zheng Arts Circular Stage + Golden Sculpture */}
-          <mesh position={[0, 0.2, 1.9]} receiveShadow castShadow>
-            <cylinderGeometry args={[1.55, 1.7, 0.4, 16]} />
+          <mesh position={[-.65, .19, 2.22]} receiveShadow castShadow>
+            <cylinderGeometry args={[1.15, 1.24, .38, 24]} />
             <meshStandardMaterial color="#a66843" />
           </mesh>
-          <SpinningProp speed={0.8}>
-            <mesh position={[0, 0.95, 1.9]} castShadow>
+          <mesh position={[-.65, .48, 2.22]} castShadow receiveShadow>
+            <cylinderGeometry args={[.48, .58, .2, 20]} />
+            <meshStandardMaterial color="#d9c4a1" roughness={.78} />
+          </mesh>
+          <mesh position={[-.65, .69, 2.22]} castShadow>
+            <cylinderGeometry args={[.12, .22, .23, 12]} />
+            <meshStandardMaterial color="#7c6343" roughness={.48} />
+          </mesh>
+          <SpinningProp speed={.42} position={[-.65, 1.13, 2.22]}>
+            <mesh name="zone-06-stage-sculpture" castShadow>
               <torusKnotGeometry args={[0.34, 0.1, 28, 8]} />
               <meshStandardMaterial color="#d6b478" metalness={0.5} roughness={0.3} />
             </mesh>
@@ -392,8 +413,8 @@ function BespokeTileDiorama({ style, lit }: { style: string; lit: boolean }) {
           {/* Sunflowers */}
           {[
             [-2.2, 1.7],
-            [-1.7, 2.3],
-            [2.0, 1.9],
+            [-2.2, 2.3],
+            [2.82, 2.1],
           ].map(([fx, fz], i) => (
             <group key={i} position={[fx, 0, fz]}>
               <mesh position={[0, 0.25, 0]}>
@@ -680,9 +701,11 @@ export function HexDioramaTile({
       <BatchStatic revision={`${landmark.style}-${lit}`}>
       <HexTilePlinth landmark={landmark} allLandmarks={allLandmarks} />
 
+      <group name={landmark.id + "-walking-obstacles"}>
       {/* Rich Multi-Building Micro-World */}
       <BespokeTileDiorama style={landmark.style} lit={lit} />
       <MaquetteDetails style={landmark.style} lit={lit} />
+      <CampusInstallations style={landmark.style} />
 
       {/* Universal Perimeter Warm Streetlamps & Flower Beds on Every Zone for Rich Life & Evening Glow */}
       <group position={[0, 0.32, 0]}>
@@ -693,6 +716,7 @@ export function HexDioramaTile({
         <FlowerBed position={[2.9, 0, 0.2]} color={landmark.campus === 'boai' ? '#fb923c' : '#a78bfa'} />
       </group>
 
+      </group>
       </BatchStatic>
       {/* Selection / Hover Hex Glow Ring */}
       {(isSelected || isHovered) && (

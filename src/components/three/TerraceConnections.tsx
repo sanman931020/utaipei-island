@@ -15,10 +15,13 @@ export function TerraceConnections({ landmarks }: { landmarks: LandmarkConfig[] 
       const angle = Math.atan2(high.x - low.x, high.z - low.z);
       const center = low.clone().add(high).multiplyScalar(.5); center.y = low.y + .31;
       const transform = new THREE.Matrix4().makeRotationY(angle); transform.setPosition(center);
+      const run = 2.7;
       const put = (g: THREE.BufferGeometry, x: number, y: number, z: number, list: THREE.BufferGeometry[]) => {
-        g.translate(x, y, z).applyMatrix4(transform); list.push(g);
+        // The last tread meets the seam at the upper floor, with a small overlap at the joint.
+        g.translate(x, y, z - run / 2 + .06).applyMatrix4(transform);
+        list.push(g);
       };
-      const n = Math.ceil(rise / .14), run = 2.7;
+      const n = Math.ceil(rise / .14);
       for (let s = 0; s < n; s++) put(new THREE.BoxGeometry(.85, rise * (s + 1) / n, run / n + .012), -.55, rise * (s + 1) / n / 2, -run / 2 + (s + .5) * run / n, stone);
       // Parallel ramp meets both landings; narrow parapets follow the slope.
       const slope = -Math.atan2(rise, run), length = Math.hypot(run, rise);
@@ -32,7 +35,7 @@ export function TerraceConnections({ landmarks }: { landmarks: LandmarkConfig[] 
     return merged;
   }, [landmarks]);
   useEffect(() => () => geometries.forEach(g => g.dispose()), [geometries]);
-  return <group>{geometries.map((g, i) => <mesh key={i} geometry={g} castShadow receiveShadow>
+  return <group name="terrace-walking-obstacles">{geometries.map((g, i) => <mesh key={i} geometry={g} castShadow receiveShadow>
     <meshStandardMaterial color={i ? '#647377' : '#d6c9b2'} roughness={.9} />
   </mesh>)}</group>;
 }

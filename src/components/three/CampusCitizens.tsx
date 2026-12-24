@@ -1,9 +1,11 @@
-import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { LandmarkConfig } from '@/types/campus';
 import { useIslandStore } from '@/store/useIslandStore';
+import { HEX_RADIUS } from './HexArchipelagoWorld';
+import { buildWalkingArea } from './walkingArea';
 
 type HairStyle = 'short' | 'bob' | 'ponytail' | 'pigtails' | 'bun' | 'afro' | 'cap';
 
@@ -11,8 +13,8 @@ interface CitizenSpec {
   id: number;
   landmarkId?: string;
   origin: [number, number, number];
-  radiusX: number;
-  radiusZ: number;
+  route?: THREE.CurvePath<THREE.Vector3>;
+  closed?: boolean;
   speed: number;
   phase: number;
   heightScale: number; // tall vs short
@@ -144,28 +146,38 @@ function ChibiPerson({ spec, showCarry }: { spec: CitizenSpec; showCarry: boolea
   const groupRef = useRef<THREE.Group>(null);
   const leftLegRef = useRef<THREE.Mesh>(null);
   const rightLegRef = useRef<THREE.Mesh>(null);
-  const angleRef = useRef(spec.phase);
+  const elapsed = useRef(0);
+  const point = useRef(new THREE.Vector3());
+  const ahead = useRef(new THREE.Vector3());
 
   useFrame((_, delta) => {
-    if (!groupRef.current) return;
-    if (!isPaused) angleRef.current += delta * spec.speed;
-    const a = angleRef.current;
+    const person = groupRef.current;
+    if (!person || !spec.route) return;
+    if (!isPaused) elapsed.current += Math.min(delta, .1);
+    const distance = spec.phase + elapsed.current * spec.speed;
+    const length = spec.route.getLength();
+    const progress = (distance / length) % (spec.closed ? 1 : 2);
+    const forward = progress < 1;
+    const along = forward ? progress : 2 - progress;
+    spec.route.getPoint(along, point.current);
+    const next = along + (forward ? .14 : -.14) / length;
+    spec.route.getPoint(spec.closed ? (next + 1) % 1 : THREE.MathUtils.clamp(next, 0, 1), ahead.current);
+    const stride = Math.sin(distance * 12);
+    person.position.set(spec.origin[0] + point.current.x,
+      spec.origin[1] + .32 + Math.abs(stride) * .025, spec.origin[2] + point.current.z);
+    if (ahead.current.distanceToSquared(point.current) > .0001) {
+      const direction = Math.atan2(ahead.current.x - point.current.x, ahead.current.z - point.current.z);
+      const difference = direction - person.rotation.y;
+      person.rotation.y += Math.atan2(Math.sin(difference), Math.cos(difference)) * Math.min(1, delta * 12);
+    }
+    if (leftLegRef.current) leftLegRef.current.rotation.x = stride * .4;
+    if (rightLegRef.current) rightLegRef.current.rotation.x = -stride * .4;
 
-    const nx = spec.origin[0] + Math.cos(a) * spec.radiusX;
-    const nz = spec.origin[2] + Math.sin(a) * spec.radiusZ;
-    const dx = -Math.sin(a) * spec.radiusX * spec.speed;
-    const dz = Math.cos(a) * spec.radiusZ * spec.speed;
-
-    groupRef.current.position.set(nx, spec.origin[1] + 0.34 + Math.abs(Math.sin(a * 9)) * 0.06, nz);
-    groupRef.current.rotation.y = Math.atan2(dx, dz);
-
-    const stride = Math.sin(a * 9) * 0.45;
-    if (leftLegRef.current) leftLegRef.current.rotation.x = stride;
-    if (rightLegRef.current) rightLegRef.current.rotation.x = -stride;
   });
 
   return (
-    <group ref={groupRef} scale={[spec.widthScale, spec.heightScale, spec.widthScale]}>
+    <group ref={groupRef} name="campus-citizen" userData={{ landmarkId: spec.landmarkId, walks: Boolean(spec.route) }}
+      position={[spec.origin[0], spec.origin[1] + .32, spec.origin[2]]} scale={[spec.widthScale, spec.heightScale, spec.widthScale]}>
       {/* Legs */}
       <mesh ref={leftLegRef} position={[-0.06, 0.14, 0]} castShadow>
         <cylinderGeometry args={[0.042, 0.038, 0.26, 6]} />
@@ -239,26 +251,41 @@ function ChibiPerson({ spec, showCarry }: { spec: CitizenSpec; showCarry: boolea
 export function CampusCitizens({ landmarks }: { landmarks: LandmarkConfig[] }) {
   const showCarry = useIslandStore((s) => s.showCarry);
 
-  const citizens = useMemo<CitizenSpec[]>(() => {
-    const list: CitizenSpec[] = [];
-    let id = 0;
+  const scene = useThree(s => s.scene);
+  const [citizens, setCitizens] = useState<CitizenSpec[]>([]);
 
-    // 3 uniquely styled diverse citizens strolling around every single one of the 10 zones (= 30 citizens!)
-    landmarks.forEach((lm, zIdx) => {
-      for (let k = 0; k < 3; k++) {
-        const seed = zIdx * 7 + k * 13 + 3;
-        const heightScale = 0.78 + ((seed * 19) % 5) * 0.11; // 0.78 (petite) to 1.22 (tall!)
-        const widthScale = 0.82 + ((seed * 23) % 5) * 0.11; // 0.82 (slender) to 1.26 (plump!)
+  useLayoutEffect(() => {
+    const list: CitizenSpec[] = [];
+    const boundary = ['terrace-walking-obstacles', 'viaduct-walking-obstacles']
+      .map(name => scene.getObjectByName(name))
+      .filter((object): object is THREE.Object3D => object !== undefined);
+
+    landmarks.forEach((landmark, zoneIndex) => {
+      const props = scene.getObjectByName(landmark.id + '-walking-obstacles');
+      if (!props) return;
+      const area = buildWalkingArea(props, boundary, HEX_RADIUS);
+      const route = new THREE.CurvePath<THREE.Vector3>();
+      area.route.slice(1).forEach(([x, z], index) => {
+        const [fromX, fromZ] = area.route[index];
+        route.add(new THREE.LineCurve3(new THREE.Vector3(fromX, 0, fromZ), new THREE.Vector3(x, 0, z)));
+      });
+      const count = landmark.style === 'hex-transit-hub' ? 7 : 3;
+      const walkers = area.closed ? Math.min(count, 3, Math.floor(route.getLength() / 1.5)) : Number(route.curves.length > 0);
+      for (let i = 0; i < count; i++) {
+        const walking = i < walkers;
+        const point = walking ? [0, 0] : area.standing[i - walkers];
+        if (!point) continue;
+        const seed = zoneIndex * 7 + i * 13 + 3;
         list.push({
-          id: id++,
-          landmarkId: lm.id,
-          origin: [lm.position[0], lm.position[1], lm.position[2]],
-          radiusX: 2.1 + k * 0.75,
-          radiusZ: 1.9 + ((k + 1) % 3) * 0.65,
-          speed: (k % 2 === 0 ? 1 : -1) * (0.34 + (seed % 4) * 0.11),
-          phase: seed * 0.9,
-          heightScale,
-          widthScale,
+          id: zoneIndex * 8 + i,
+          landmarkId: landmark.id,
+          origin: [landmark.position[0] + point[0], landmark.position[1], landmark.position[2] + point[1]],
+          route: walking ? route : undefined,
+          closed: area.closed,
+          speed: .54 + (zoneIndex % 4) * .04,
+          phase: walking ? route.getLength() * i / walkers : 0,
+          heightScale: .78 + ((seed * 19) % 5) * .11,
+          widthScale: .82 + ((seed * 23) % 5) * .11,
           shirtColor: SHIRT_COLORS[seed % SHIRT_COLORS.length],
           pantsColor: PANTS_COLORS[(seed + 2) % PANTS_COLORS.length],
           skinColor: SKIN_COLORS[seed % SKIN_COLORS.length],
@@ -266,36 +293,13 @@ export function CampusCitizens({ landmarks }: { landmarks: LandmarkConfig[] }) {
           hairStyle: HAIR_STYLES[seed % HAIR_STYLES.length],
           isSkirt: seed % 3 === 0,
           hasBackpack: seed % 2 === 0,
-          // 1 citizen per zone carries the zone's themed item with floating badge!
-          carryLabel: k === 0 ? lm.npc.carryLabel : undefined,
-          carryColor: lm.campus === 'boai' ? '#df6b4c' : '#38bdf8',
+          carryLabel: i === 0 ? landmark.npc.carryLabel : undefined,
+          carryColor: landmark.campus === 'boai' ? '#df6b4c' : '#38bdf8',
         });
       }
     });
-
-    // Plus 4 cross-island strollers wandering around the central plaza
-    for (let m = 0; m < 4; m++) {
-      list.push({
-        id: id++,
-        origin: [4.95, 0.15, 4.35],
-        radiusX: 3.4 - m * 0.4,
-        radiusZ: 2.6 + m * 0.3,
-        speed: (m % 2 === 0 ? 1 : -1) * 0.18,
-        phase: m * 1.6,
-        heightScale: 0.85 + m * 0.1,
-        widthScale: 0.9 + (m % 3) * 0.12,
-        shirtColor: SHIRT_COLORS[(m + 4) % SHIRT_COLORS.length],
-        pantsColor: PANTS_COLORS[m % PANTS_COLORS.length],
-        skinColor: SKIN_COLORS[m % SKIN_COLORS.length],
-        hairColor: HAIR_COLORS[m % HAIR_COLORS.length],
-        hairStyle: HAIR_STYLES[(m + 2) % HAIR_STYLES.length],
-        isSkirt: m % 2 === 1,
-        hasBackpack: true,
-      });
-    }
-
-    return list;
-  }, [landmarks]);
+    setCitizens(list);
+  }, [landmarks, scene]);
 
   return (
     <group userData={{ moving: true }}>

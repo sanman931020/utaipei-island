@@ -25,13 +25,25 @@ export function SceneInspection() {
     last.current = clock.elapsedTime;
     const radius = sampleBayClearanceRadius(Math.atan2(camera.position.z, camera.position.x));
     let trees = 0;
-    scene.traverse(o => { if (o instanceof THREE.InstancedMesh && o.name === 'forest-crowns') trees += o.count; });
+    const citizens = { total: 0, walking: 0, counseling: [] as number[][] };
+    scene.traverse(o => {
+      if (o instanceof THREE.InstancedMesh && o.name === 'forest-crowns') trees += o.count;
+      if (o.name !== 'campus-citizen') return;
+      citizens.total++;
+      if (o.userData.walks) citizens.walking++;
+      if (o.userData.landmarkId === 'zone-06-counseling') citizens.counseling.push(o.position.toArray());
+    });
+    const sculpture = scene.getObjectByName('zone-06-stage-sculpture');
+    const sculpturePosition = sculpture?.getWorldPosition(new THREE.Vector3()).toArray();
+    const installations = ['campus-logo-installation', 'golden-mailbox-installation']
+      .filter(name => scene.getObjectByName(name));
+
     const target = (controls as unknown as { target?: THREE.Vector3 })?.target;
     gl.domElement.dataset.sceneInspection = JSON.stringify({
       camera: camera.position.toArray(), target: target?.toArray(),
       bayNorm: Math.hypot(camera.position.x, camera.position.z) / radius,
       tweening: gsap.isTweening(camera.position) || Boolean(target && gsap.isTweening(target)),
-      trees, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
+      trees, citizens, sculpturePosition, sculptureRotation: sculpture?.parent?.rotation.y, installations, fps: timing.current.fps, calls: gl.info.render.calls, triangles: gl.info.render.triangles,
       background: scene.background instanceof THREE.Color ? scene.background.getHexString() : null,
     });
   }, 2);
